@@ -1,7 +1,7 @@
 ; ===========================================================
 ; TITLE    : TIROIDEX
 ; AUTHOR 1 : FRANCESC BRUQUETAS VERA
-; AUTHOR 2 : ALEJANDRO CASTILLA CUÉLLAR
+; AUTHOR 2 : ALEJANDRO CASTILLA CUï¿½LLAR
 ; ===========================================================
 
     ORG    $1000
@@ -38,8 +38,10 @@ START
 	JSR		PLAYERINIT
 	JSR		SLPBARINIT
 	
-	;JSR		FILE
-	;JSR		SPRITEDRAWINGDEF
+	JSR		FILE
+	;JSR    DRAWFIRST
+	JSR     DRAWFLOOR
+	JSR		SPRITEDRAWINGDEF
 	
 	
 .LOOP
@@ -67,6 +69,7 @@ START
     INCLUDE "SYSVARS.X68"                 ; SYSTEM VARIABLES
     
     END    START       
+
 
 
 

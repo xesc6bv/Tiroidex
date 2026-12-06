@@ -58,7 +58,8 @@ FINAL  			RTS
 SPRITEDRAWINGDEF
 
 ; (Description)
-; INPUT    - 
+; INPUT    - A5 GETS X WHERE SPRITE WILL BE DRAWM
+;          - A6 GETS Y WHERE SPRITE WILL BE DRAWM
 ; OUTPUT   - 
 ; MODIFIES - 
 ; ----------------------------------------------------------
@@ -82,47 +83,50 @@ NEXT2
 			MOVE.L	D0,D5		; D5 GETS REPETITIONS
 			AND.L #$FF,D5		; MASK TO GET CORRECT FORMAT
 
-			CMP.L	#0,D1
-			BEQ	NOPAINT
-			CLR D0
-			MOVE.B #80,D0
+			CMP.L	#0,D1       ;SEES IF NEXT COLOR IS BACKGROUND
+			BEQ	NOPAINT         ;DOESN'T PAINT IF COLOR IS BACKGROUND
+			CLR D0              
+			MOVE.B #80,D0       ;GETS COLOR AND FILL
 			TRAP #15
-			MOVE.B #81,D0
+			MOVE.B #81,D0       ;GETS COLOR AND FILL
 			TRAP #15
 			
 			; NEEDED D1.W = LX, D2.W = UY, D3.W = RX, D4.W = LY
 		
-			MOVEM.L D3/D4/D5,-(A7)
-			LSL #1,D4
-			LSL #1,D3
-			MOVE.L  D4,D1       
-			MOVE.L  D3,D2      
+			MOVEM.L D3/D4/D5,-(A7)      ;MOVES D3/D4/D5 FROM STACK
+			LSL #1,D4                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
+			LSL #1,D3                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
+			MOVE.L  D4,D1               
+			MOVE.L  D3,D2               
 			
 			
 			MOVE.L D4,D3 
 			ADDQ.L	#1,D5
 			LSL.L	#1,D5           
-			ADD.L   D5,D3
+			ADD.L   D5,D3              ;DRAWS RECTANGLE WITH ALL PIXELS
+                                       ; WITH THE NEEDED COLOR
 			SUBQ.L	#1,D3
 			      
-			MOVE.L  D2,D4
+			MOVE.L  D2,D4           
        		ADD.L	#1,D4
 			MOVE.B	#87,D0
 			TRAP #15
-			MOVEM.L (A7)+,D3/D4/D5
+			MOVEM.L (A7)+,D3/D4/D5    ;GET REGISTERS BACK FROM STACK
 			
 NOPAINT			
-			ADD.L	D5,D4
-			ADDQ.L	#1,D4
-			CMP.W D4,D6
-			BEQ HEIGHT_CHECK2
-			BNE NEXT2
+			ADD.L	D5,D4             ;ADD ALL PIXELS DRAWN
+			ADDQ.L	#1,D4             
+			CMP.W D4,D6               ;CMP TO SEE IF ALL THE COL WERE DRAWN
+			BEQ HEIGHT_CHECK2         ;BEQ IF ALL THE ROWS WERE DRAWN
+			BNE NEXT2                 ;GO NEXT IF NOT
 			
 HEIGHT_CHECK2
-			ADDQ.W #1,D3
+			ADDQ.W #1,D3              ;IF ALL THE ROWS ARE DRAWN GO TO NEXT ROW
 			BRA	HEIGHT2
 			
 FINAL2  			RTS
+
+
 
 
 

@@ -1,0 +1,159 @@
+000017A4 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 25/11/2026 9:45:33
+
+00000000                             1  ; ==========================================================
+00000000                             2  ; SPRITES MANAGEMENT
+00000000                             3  ; ==========================================================
+00000000                             4  
+00000000                             5  ; ----------------------------------------------------------
+00000000                             6  SPRITEDRAWING
+00000000                             7  
+00000000                             8  ; (Description)
+00000000                             9  ; INPUT    - 
+00000000                            10  ; OUTPUT   - 
+00000000                            11  ; MODIFIES - 
+00000000                            12  ; ----------------------------------------------------------
+00000000                            13              
+Line 14 ERROR: Undefined symbol
+00000000  41F9 004DBD16             14              LEA BUFFER1,A0
+00000006                            15              
+00000006  3C18                      16              MOVE.W  (A0)+,D6    ; IMAGE WIDTH
+00000008  3E18                      17              MOVE.W  (A0)+,D7    ; IMAGE HEIGHT
+0000000A                            18          
+0000000A                            19              
+0000000A  7800                      20              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
+0000000C  7600                      21              MOVE.L  #0,D3       ; D3 USED TO CONTROL CURRENT HEIGHT
+0000000E                            22              
+0000000E  B647                      23  HEIGHT      CMP.W D7,D3
+00000010  6400 0036                 24              BHS FINAL                       
+00000014  7800                      25              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
+00000016                            26  
+00000016                            27  NEXT            
+00000016  2018                      28              MOVE.L  (A0)+,D0    ; COLORS AND NUMBER OF REPETITIONS
+00000018  2200                      29              MOVE.L  D0,D1       ; D1 GETS COLOR
+0000001A  E089                      30              LSR.L   #8,D1       ; BITS MOVED TO GET CORRECT FORMAT          
+0000001C  2A00                      31              MOVE.L  D0,D5       ; D5 GETS REPETITIONS
+0000001E  CABC 000000FF             32              AND.L #$FF,D5       ; MASK TO GET CORRECT FORMAT
+00000024                            33  
+00000024                            34              
+00000024  4240                      35              CLR D0
+00000026  103C 0050                 36              MOVE.B #80,D0
+0000002A  4E4F                      37              TRAP #15
+0000002C                            38              
+0000002C                            39  PAINT
+0000002C  2204                      40              MOVE.L D4,D1
+0000002E  2403                      41              MOVE.L D3,D2 
+00000030  103C 0052                 42              MOVE.B #82,D0
+00000034  4E4F                      43              TRAP #15
+00000036  5284                      44              ADDQ.L #1,D4
+00000038  51CD FFF2                 45              DBRA D5,PAINT
+0000003C  BC44                      46              CMP.W D4,D6
+0000003E  6700 0004                 47              BEQ HEIGHT_CHECK
+00000042  66D2                      48              BNE NEXT
+00000044                            49              
+00000044                            50  HEIGHT_CHECK
+00000044  5243                      51              ADDQ.W #1,D3
+00000046  60C6                      52              BRA HEIGHT
+00000048                            53              
+00000048  4E75                      54  FINAL           RTS
+0000004A                            55  
+0000004A                            56  
+0000004A                            57  ; ----------------------------------------------------------
+0000004A                            58  SPRITEDRAWINGDEF
+0000004A                            59  
+0000004A                            60  ; (Description)
+0000004A                            61  ; INPUT    - 
+0000004A                            62  ; OUTPUT   - 
+0000004A                            63  ; MODIFIES - 
+0000004A                            64  ; ----------------------------------------------------------
+0000004A                            65  
+Line 66 ERROR: Undefined symbol
+0000004A  41F9 004DBD16             66              LEA BUFFER1,A0
+00000050  3C18                      67              MOVE.W  (A0)+,D6    ; IMAGE WIDTH
+00000052  3E18                      68              MOVE.W  (A0)+,D7    ; IMAGE HEIGHT
+00000054                            69          
+00000054                            70              
+00000054  7800                      71              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
+00000056  7600                      72              MOVE.L  #0,D3       ; D3 USED TO CONTROL CURRENT HEIGHT
+00000058                            73              
+00000058  B647                      74  HEIGHT2     CMP.W D7,D3
+0000005A  6400 005E                 75              BHS FINAL2                      
+0000005E  7800                      76              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
+00000060                            77  
+00000060                            78  NEXT2           
+00000060  2018                      79              MOVE.L  (A0)+,D0    ; COLORS AND NUMBER OF REPETITIONS
+00000062  2200                      80              MOVE.L  D0,D1       ; D1 GETS COLOR
+00000064  E089                      81              LSR.L   #8,D1       ; BITS MOVED TO GET CORRECT FORMAT          
+00000066  2A00                      82              MOVE.L  D0,D5       ; D5 GETS REPETITIONS
+00000068  CABC 000000FF             83              AND.L #$FF,D5       ; MASK TO GET CORRECT FORMAT
+0000006E                            84  
+0000006E  B2BC 00000000             85              CMP.L   #0,D1
+00000074  6700 0034                 86              BEQ NOPAINT
+00000078  4240                      87              CLR D0
+0000007A  103C 0050                 88              MOVE.B #80,D0
+0000007E  4E4F                      89              TRAP #15
+00000080  103C 0051                 90              MOVE.B #81,D0
+00000084  4E4F                      91              TRAP #15
+00000086                            92              
+00000086                            93              ; NEEDED D1.W = LX, D2.W = UY, D3.W = RX, D4.W = LY
+00000086                            94          
+00000086  48E7 1C00                 95              MOVEM.L D3/D4/D5,-(A7)
+0000008A  E34C                      96              LSL #1,D4
+0000008C  E34B                      97              LSL #1,D3
+0000008E  2204                      98              MOVE.L  D4,D1       
+00000090  2403                      99              MOVE.L  D3,D2      
+00000092                           100              
+00000092                           101              
+00000092  2604                     102              MOVE.L D4,D3 
+00000094  5285                     103              ADDQ.L  #1,D5
+00000096  E38D                     104              LSL.L   #1,D5           
+00000098  D685                     105              ADD.L   D5,D3
+0000009A  5383                     106              SUBQ.L  #1,D3
+0000009C                           107                    
+0000009C  2802                     108              MOVE.L  D2,D4
+0000009E  5284                     109              ADD.L   #1,D4
+000000A0  103C 0057                110              MOVE.B  #87,D0
+000000A4  4E4F                     111              TRAP #15
+000000A6  4CDF 0038                112              MOVEM.L (A7)+,D3/D4/D5
+000000AA                           113              
+000000AA                           114  NOPAINT         
+000000AA  D885                     115              ADD.L   D5,D4
+000000AC  5284                     116              ADDQ.L  #1,D4
+000000AE  BC44                     117              CMP.W D4,D6
+000000B0  6700 0004                118              BEQ HEIGHT_CHECK2
+000000B4  66AA                     119              BNE NEXT2
+000000B6                           120              
+000000B6                           121  HEIGHT_CHECK2
+000000B6  5243                     122              ADDQ.W #1,D3
+000000B8  609E                     123              BRA HEIGHT2
+000000BA                           124              
+000000BA  4E75                     125  FINAL2              RTS
+000000BC                           126  
+000000BC                           127  
+000000BC                           128  
+000000BC                           129  
+000000BC                           130  
+000000BC                           131  
+000000BC                           132  
+Line 133 WARNING: END directive missing, starting address not set
+
+2 errors detected
+1 warning generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+FINAL               48
+FINAL2              BA
+HEIGHT              E
+HEIGHT2             58
+HEIGHT_CHECK        44
+HEIGHT_CHECK2       B6
+NEXT                16
+NEXT2               60
+NOPAINT             AA
+PAINT               2C
+SPRITEDRAWING       0
+SPRITEDRAWINGDEF    4A

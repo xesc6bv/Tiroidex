@@ -6,30 +6,29 @@
 DRAWFIRST
 
 ; DRAWS ALL FIRST STAGE
-; INPUT    - A0 POINTER TO THE PICTURE
-;            D5.W X OFFSET
-;            D6.W Y OFFSET
+; INPUT    - A2 POINTER TO ALL THE OBJECTS
+;          - A0 USED TO GET AN OBJECT          
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ----------------------------------------------------------
 
-			MOVEM.L A2,-(A7)
-			LEA	DRAWLST1,A2
+			MOVEM.L A2,-(A7)        ;SAVE OLD A2 ON STACK BEFORE USING IT
+			LEA	DRAWLST1,A2         ;GET POINTER TO EVERITHING WE NEED TO DRAW
 			MOVE.W #0,D7
 			
 .LOOP_DRW			
 			MULU.W #4,D7
 			MOVE.L  (A2,D7.W),A0	; POINTER TO ACTUAL ADRESS
-			DIVU.W #4,D7
-			MOVEM.L A0,-(A7)
-			JSR DRAWSR
-			MOVEM.L (A7)+,A0
+			DIVU.W #4,D7            
+			MOVEM.L A0,-(A7)        ;GET OBJECT
+			JSR DRAWSR              ;DRAWING SUBROUTINE
+			MOVEM.L (A7)+,A0        ;POINTER NO NEXT DRAWING
 			
 			ADDQ.W  #1,D7
             CMP.W   #LENGTH1,D7          
             BLT    .LOOP_DRW        ; LOWER THAN LENGTH1 KEEP
 									; ITERATING
-			MOVE.L (A7)+,A2			
+			MOVE.L (A7)+,A2			;RESTORE OLD A2
 			RTS
 
 ; ----------------------------------------------------------
@@ -127,6 +126,7 @@ DRAWSR
 .END        MOVEM.L (A7)+,D0-D4/A0-A1
 
             RTS
+
 
 
 

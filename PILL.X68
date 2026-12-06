@@ -35,12 +35,13 @@ PILLPLOT
 ; MODIFIES -
 ; ---------------------------------------------------------	
 	
-	; dibujar la elipse en función del radio y de la posición dada en updt
+	; dibujar la elipse en funcion del radio y de la posicion dada en updt
 	
 	RTS
 	
 		
 	
+
 
 
 
