@@ -1,6 +1,15 @@
 ; =========================================================
 ; GAME AND BLOCKS CONSTANTS
 ; =========================================================
+
+; - GRID RELATED CONSTANTS ---------------------   
+GRDWPOW     EQU    4                       ; BASE 2 EXPONENT OF GRID WIDTH
+GRDCPOW     EQU    4                       ; BASE 2 EXPONENT OF CELL SIZE
+GRDWIDTH    EQU    20              		; GRID WIDTH (CELLS)
+GRDHEIGH    EQU    15                      ; GRID HEIGT (CELLS)   
+GRDCWIDTH   EQU    32              			; CELL WIDTH (640/20)
+GRDCHEIGHT  EQU    32           			; CELL WIDTH (480/15)  
+   
    
 ; - DRAWING IN GAME RELATED CONSTANTS ---------------------
 
@@ -44,6 +53,11 @@ PLAYERSZ	EQU 16			  ; PLAYER SIZE (16	 x	16)
 PLWSPEED	EQU 3             ; PROVISIONAL WALKING SPEED
 PLJUMP1		EQU 3			  ; PROVISIONAL JUMP1 POWER
 PLJUMP2 	EQU 6			  ; PROVISIONAL JUMP2 POWER
+
+
+
+
+
 
 
 

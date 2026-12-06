@@ -58,15 +58,17 @@ FINAL  			RTS
 SPRITEDRAWINGDEF
 
 ; (Description)
-; INPUT    - A5 GETS X WHERE SPRITE WILL BE DRAWM
-;          - A6 GETS Y WHERE SPRITE WILL BE DRAWM
+; INPUT    - D3 GETS X WHERE SPRITE WILL BE DRAWM
+;          - D4 GETS Y WHERE SPRITE WILL BE DRAWM
 ; OUTPUT   - 
 ; MODIFIES - 
 ; ----------------------------------------------------------
 
 			LEA BUFFER1,A0
+			MOVEM.L	D6/D7,-(A7)
 			MOVE.W	(A0)+,D6	; IMAGE WIDTH
 			MOVE.W	(A0)+,D7	; IMAGE HEIGHT
+			
 		
 			
 			MOVE.L	#0,D4		; D4 USED TO CONTROL CURRENT WIDTH
@@ -93,7 +95,7 @@ NEXT2
 			
 			; NEEDED D1.W = LX, D2.W = UY, D3.W = RX, D4.W = LY
 		
-			MOVEM.L D3/D4/D5,-(A7)      ;MOVES D3/D4/D5 FROM STACK
+			MOVEM.L D3-D6,-(A7)      ;MOVES D3/D4/D5 TO STACK
 			LSL #1,D4                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
 			LSL #1,D3                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
 			MOVE.L  D4,D1               
@@ -109,9 +111,18 @@ NEXT2
 			      
 			MOVE.L  D2,D4           
        		ADD.L	#1,D4
+       		
+       		MOVE.L	20(A7),D5
+       		MOVE.L	16(A7),D6
+	
+			ADD.L	D5,D1
+			ADD.L	D5,D3
+			ADD.L	D6,D2
+			ADD.L	D6,D4
+	
 			MOVE.B	#87,D0
 			TRAP #15
-			MOVEM.L (A7)+,D3/D4/D5    ;GET REGISTERS BACK FROM STACK
+			MOVEM.L (A7)+,D3-D6    ;GET REGISTERS BACK FROM STACK
 			
 NOPAINT			
 			ADD.L	D5,D4             ;ADD ALL PIXELS DRAWN
@@ -125,6 +136,7 @@ HEIGHT_CHECK2
 			BRA	HEIGHT2
 			
 FINAL2  			RTS
+
 
 
 

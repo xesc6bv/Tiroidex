@@ -6,29 +6,23 @@
 DRAWFIRST
 
 ; DRAWS ALL FIRST STAGE
-; INPUT    - A2 POINTER TO ALL THE OBJECTS
-;          - A0 USED TO GET AN OBJECT          
+; INPUT    - A1 POINTER TO ALL THE OBJECTS
+;		   - A0 POINTER TO ACTUAL OBJECT
+;          - A2 USED TO GET AN OBJECT          
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ----------------------------------------------------------
 
-			MOVEM.L A2,-(A7)        ;SAVE OLD A2 ON STACK BEFORE USING IT
-			LEA	DRAWLST1,A2         ;GET POINTER TO EVERITHING WE NEED TO DRAW
-			MOVE.W #0,D7
-			
+			MOVEM.L A0-A2/D7,-(A7)	;SAVE OLD A2 ON STACK BEFORE USING IT
+			LEA	DRAWLST1,A1         ;GET POINTER TO EVERYTHING WE NEED TO DRAW
+				
 .LOOP_DRW			
 			MULU.W #4,D7
-			MOVE.L  (A2,D7.W),A0	; POINTER TO ACTUAL ADRESS
-			DIVU.W #4,D7            
-			MOVEM.L A0,-(A7)        ;GET OBJECT
+			MOVE.L  (A1,D7.W),A2	; POINTER TO ACTUAL ADRESS 
+           
 			JSR DRAWSR              ;DRAWING SUBROUTINE
-			MOVEM.L (A7)+,A0        ;POINTER NO NEXT DRAWING
 			
-			ADDQ.W  #1,D7
-            CMP.W   #LENGTH1,D7          
-            BLT    .LOOP_DRW        ; LOWER THAN LENGTH1 KEEP
-									; ITERATING
-			MOVE.L (A7)+,A2			;RESTORE OLD A2
+			MOVEM.L (A7)+,A0-A2/D7	;RESTORE OLD REGISTERS
 			RTS
 
 ; ----------------------------------------------------------
@@ -63,16 +57,16 @@ DRAWFLOOR
 DRAWSR
 
 ; DRAWS A OBJECT
-; INPUT    - A0 POINTER TO THE OBJECT
+; INPUT    - A2 POINTER TO THE OBJECT
 ;            D5.W X OFFSET
 ;            D6.W Y OFFSET
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ----------------------------------------------------------
 		
-			MOVEM.L D0-D4/A0-A1,-(A7)
+			MOVEM.L D0-D4/A0-A2,-(A7)
 			
-.LOOP		MOVE.W  (A0)+,D0   		; COMMAND ID
+.LOOP		MOVE.W  (A2)+,D0   		; COMMAND ID
 			BEQ 	.END
 			LEA     .TBL,A1
 			MULU.W 	#4,D0			; TIMES 4 TO ACCES CORRECT LONG						
@@ -96,18 +90,18 @@ DRAWSR
             DC.L    .D1D4W          ; 11 DRAW UNFILLED RECTANGLE
             DC.L    .D1D4W          ; 12 DRAW UNFILLED ELLIPSE          
             
-.D1L		MOVE.L  (A0)+,D1        ; GET LONG
+.D1L		MOVE.L  (A2)+,D1        ; GET LONG
             TRAP    #15
             JMP     .LOOP
             
-.PAF       	MOVE.L  (A0)+,D1        ; GET LONG AND DO SET PEN AND FILL
+.PAF       	MOVE.L  (A2)+,D1        ; GET LONG AND DO SET PEN AND FILL
             MOVE.B  #80,D0
             TRAP    #15
             ADDQ.B  #1,D0
             TRAP    #15
             JMP     .LOOP
             
-.D1D2W      MOVE.L  (A0)+,D1        ; GET LONG AND DO SET PEN AND FILL
+.D1D2W      MOVE.L  (A2)+,D1        ; GET LONG AND DO SET PEN AND FILL
             MOVE.B  #80,D0
             TRAP    #15
             ADDQ.B  #1,D0
@@ -115,7 +109,7 @@ DRAWSR
             JMP     .LOOP
 
             
-.D1D4W      MOVEM.W (A0)+,D1-D4     ; GET 4 WORDS
+.D1D4W      MOVEM.W (A2)+,D1-D4     ; GET 4 WORDS
             ADD.W   D5,D1
             ADD.W   D6,D2
             ADD.W   D5,D3
@@ -123,9 +117,11 @@ DRAWSR
             TRAP    #15
             JMP     .LOOP					
 			
-.END        MOVEM.L (A7)+,D0-D4/A0-A1
+.END        MOVEM.L (A7)+,D0-D4/A0-A2
 
             RTS
+
+
 
 
 

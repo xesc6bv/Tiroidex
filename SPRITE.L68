@@ -1,6 +1,6 @@
-000017A4 Starting Address
+000017B8 Starting Address
 Assembler used: EASy68K Editor/Assembler v5.16.01
-Created On: 25/11/2026 9:45:33
+Created On: 06/12/2026 9:48:44
 
 00000000                             1  ; ==========================================================
 00000000                             2  ; SPRITES MANAGEMENT
@@ -63,80 +63,95 @@ Line 14 ERROR: Undefined symbol
 0000004A                            58  SPRITEDRAWINGDEF
 0000004A                            59  
 0000004A                            60  ; (Description)
-0000004A                            61  ; INPUT    - 
-0000004A                            62  ; OUTPUT   - 
-0000004A                            63  ; MODIFIES - 
-0000004A                            64  ; ----------------------------------------------------------
-0000004A                            65  
-Line 66 ERROR: Undefined symbol
-0000004A  41F9 004DBD16             66              LEA BUFFER1,A0
-00000050  3C18                      67              MOVE.W  (A0)+,D6    ; IMAGE WIDTH
-00000052  3E18                      68              MOVE.W  (A0)+,D7    ; IMAGE HEIGHT
-00000054                            69          
-00000054                            70              
-00000054  7800                      71              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
-00000056  7600                      72              MOVE.L  #0,D3       ; D3 USED TO CONTROL CURRENT HEIGHT
+0000004A                            61  ; INPUT    - D3 GETS X WHERE SPRITE WILL BE DRAWM
+0000004A                            62  ;          - D4 GETS Y WHERE SPRITE WILL BE DRAWM
+0000004A                            63  ; OUTPUT   - 
+0000004A                            64  ; MODIFIES - 
+0000004A                            65  ; ----------------------------------------------------------
+0000004A                            66  
+Line 67 ERROR: Undefined symbol
+0000004A  41F9 004DBD16             67              LEA BUFFER1,A0
+00000050  48E7 0300                 68              MOVEM.L D6/D7,-(A7)
+00000054  3C18                      69              MOVE.W  (A0)+,D6    ; IMAGE WIDTH
+00000056  3E18                      70              MOVE.W  (A0)+,D7    ; IMAGE HEIGHT
+00000058                            71              
+00000058                            72          
 00000058                            73              
-00000058  B647                      74  HEIGHT2     CMP.W D7,D3
-0000005A  6400 005E                 75              BHS FINAL2                      
-0000005E  7800                      76              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
-00000060                            77  
-00000060                            78  NEXT2           
-00000060  2018                      79              MOVE.L  (A0)+,D0    ; COLORS AND NUMBER OF REPETITIONS
-00000062  2200                      80              MOVE.L  D0,D1       ; D1 GETS COLOR
-00000064  E089                      81              LSR.L   #8,D1       ; BITS MOVED TO GET CORRECT FORMAT          
-00000066  2A00                      82              MOVE.L  D0,D5       ; D5 GETS REPETITIONS
-00000068  CABC 000000FF             83              AND.L #$FF,D5       ; MASK TO GET CORRECT FORMAT
-0000006E                            84  
-0000006E  B2BC 00000000             85              CMP.L   #0,D1
-00000074  6700 0034                 86              BEQ NOPAINT
-00000078  4240                      87              CLR D0
-0000007A  103C 0050                 88              MOVE.B #80,D0
-0000007E  4E4F                      89              TRAP #15
-00000080  103C 0051                 90              MOVE.B #81,D0
-00000084  4E4F                      91              TRAP #15
-00000086                            92              
-00000086                            93              ; NEEDED D1.W = LX, D2.W = UY, D3.W = RX, D4.W = LY
-00000086                            94          
-00000086  48E7 1C00                 95              MOVEM.L D3/D4/D5,-(A7)
-0000008A  E34C                      96              LSL #1,D4
-0000008C  E34B                      97              LSL #1,D3
-0000008E  2204                      98              MOVE.L  D4,D1       
-00000090  2403                      99              MOVE.L  D3,D2      
-00000092                           100              
-00000092                           101              
-00000092  2604                     102              MOVE.L D4,D3 
-00000094  5285                     103              ADDQ.L  #1,D5
-00000096  E38D                     104              LSL.L   #1,D5           
-00000098  D685                     105              ADD.L   D5,D3
-0000009A  5383                     106              SUBQ.L  #1,D3
-0000009C                           107                    
-0000009C  2802                     108              MOVE.L  D2,D4
-0000009E  5284                     109              ADD.L   #1,D4
-000000A0  103C 0057                110              MOVE.B  #87,D0
-000000A4  4E4F                     111              TRAP #15
-000000A6  4CDF 0038                112              MOVEM.L (A7)+,D3/D4/D5
-000000AA                           113              
-000000AA                           114  NOPAINT         
-000000AA  D885                     115              ADD.L   D5,D4
-000000AC  5284                     116              ADDQ.L  #1,D4
-000000AE  BC44                     117              CMP.W D4,D6
-000000B0  6700 0004                118              BEQ HEIGHT_CHECK2
-000000B4  66AA                     119              BNE NEXT2
-000000B6                           120              
-000000B6                           121  HEIGHT_CHECK2
-000000B6  5243                     122              ADDQ.W #1,D3
-000000B8  609E                     123              BRA HEIGHT2
-000000BA                           124              
-000000BA  4E75                     125  FINAL2              RTS
-000000BC                           126  
-000000BC                           127  
-000000BC                           128  
-000000BC                           129  
-000000BC                           130  
-000000BC                           131  
-000000BC                           132  
-Line 133 WARNING: END directive missing, starting address not set
+00000058  7800                      74              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
+0000005A  7600                      75              MOVE.L  #0,D3       ; D3 USED TO CONTROL CURRENT HEIGHT
+0000005C                            76              
+0000005C  B647                      77  HEIGHT2     CMP.W D7,D3
+0000005E  6400 006E                 78              BHS FINAL2                      
+00000062  7800                      79              MOVE.L  #0,D4       ; D4 USED TO CONTROL CURRENT WIDTH
+00000064                            80  
+00000064                            81  NEXT2           
+00000064  2018                      82              MOVE.L  (A0)+,D0    ; COLORS AND NUMBER OF REPETITIONS
+00000066  2200                      83              MOVE.L  D0,D1       ; D1 GETS COLOR
+00000068  E089                      84              LSR.L   #8,D1       ; BITS MOVED TO GET CORRECT FORMAT          
+0000006A  2A00                      85              MOVE.L  D0,D5       ; D5 GETS REPETITIONS
+0000006C  CABC 000000FF             86              AND.L #$FF,D5       ; MASK TO GET CORRECT FORMAT
+00000072                            87  
+00000072  B2BC 00000000             88              CMP.L   #0,D1       ;SEES IF NEXT COLOR IS BACKGROUND
+00000078  6700 0044                 89              BEQ NOPAINT         ;DOESN'T PAINT IF COLOR IS BACKGROUND
+0000007C  4240                      90              CLR D0              
+0000007E  103C 0050                 91              MOVE.B #80,D0       ;GETS COLOR AND FILL
+00000082  4E4F                      92              TRAP #15
+00000084  103C 0051                 93              MOVE.B #81,D0       ;GETS COLOR AND FILL
+00000088  4E4F                      94              TRAP #15
+0000008A                            95              
+0000008A                            96              ; NEEDED D1.W = LX, D2.W = UY, D3.W = RX, D4.W = LY
+0000008A                            97          
+0000008A  48E7 1E00                 98              MOVEM.L D3-D6,-(A7)      ;MOVES D3/D4/D5 TO STACK
+0000008E  E34C                      99              LSL #1,D4                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
+00000090  E34B                     100              LSL #1,D3                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
+00000092  2204                     101              MOVE.L  D4,D1               
+00000094  2403                     102              MOVE.L  D3,D2               
+00000096                           103              
+00000096                           104              
+00000096  2604                     105              MOVE.L D4,D3 
+00000098  5285                     106              ADDQ.L  #1,D5
+0000009A  E38D                     107              LSL.L   #1,D5           
+0000009C  D685                     108              ADD.L   D5,D3              ;DRAWS RECTANGLE WITH ALL PIXELS
+0000009E                           109                                         ; WITH THE NEEDED COLOR
+0000009E  5383                     110              SUBQ.L  #1,D3
+000000A0                           111                    
+000000A0  2802                     112              MOVE.L  D2,D4           
+000000A2  5284                     113              ADD.L   #1,D4
+000000A4                           114              
+000000A4  2A2F 0014                115              MOVE.L  20(A7),D5
+000000A8  2C2F 0010                116              MOVE.L  16(A7),D6
+000000AC                           117      
+000000AC  D285                     118              ADD.L   D5,D1
+000000AE  D685                     119              ADD.L   D5,D3
+000000B0  D486                     120              ADD.L   D6,D2
+000000B2  D886                     121              ADD.L   D6,D4
+000000B4                           122      
+000000B4  103C 0057                123              MOVE.B  #87,D0
+000000B8  4E4F                     124              TRAP #15
+000000BA  4CDF 0078                125              MOVEM.L (A7)+,D3-D6    ;GET REGISTERS BACK FROM STACK
+000000BE                           126              
+000000BE                           127  NOPAINT         
+000000BE  D885                     128              ADD.L   D5,D4             ;ADD ALL PIXELS DRAWN
+000000C0  5284                     129              ADDQ.L  #1,D4             
+000000C2  BC44                     130              CMP.W D4,D6               ;CMP TO SEE IF ALL THE COL WERE DRAWN
+000000C4  6700 0004                131              BEQ HEIGHT_CHECK2         ;BEQ IF ALL THE ROWS WERE DRAWN
+000000C8  669A                     132              BNE NEXT2                 ;GO NEXT IF NOT
+000000CA                           133              
+000000CA                           134  HEIGHT_CHECK2
+000000CA  5243                     135              ADDQ.W #1,D3              ;IF ALL THE ROWS ARE DRAWN GO TO NEXT ROW
+000000CC  608E                     136              BRA HEIGHT2
+000000CE                           137              
+000000CE  4E75                     138  FINAL2              RTS
+000000D0                           139  
+000000D0                           140  
+000000D0                           141  
+000000D0                           142  
+000000D0                           143  
+000000D0                           144  
+000000D0                           145  
+000000D0                           146  
+000000D0                           147  
+Line 148 WARNING: END directive missing, starting address not set
 
 2 errors detected
 1 warning generated
@@ -146,14 +161,14 @@ SYMBOL TABLE INFORMATION
 Symbol-name         Value
 -------------------------
 FINAL               48
-FINAL2              BA
+FINAL2              CE
 HEIGHT              E
-HEIGHT2             58
+HEIGHT2             5C
 HEIGHT_CHECK        44
-HEIGHT_CHECK2       B6
+HEIGHT_CHECK2       CA
 NEXT                16
-NEXT2               60
-NOPAINT             AA
+NEXT2               64
+NOPAINT             BE
 PAINT               2C
 SPRITEDRAWING       0
 SPRITEDRAWINGDEF    4A
