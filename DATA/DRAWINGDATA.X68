@@ -6,7 +6,8 @@
 ; ---------------------------------------------------------
 ; LIST OF ALL DRAWING IN TITLE SCREEN
 ; ---------------------------------------------------------
-DRAWTITLELST      	DC.L    .MAINTITLES
+DRAWTITLELST
+					DC.L    .MAINTITLES
 					DC.L	.MAINTITLE
 					
 ; ---------------------------------------------------------
@@ -64,7 +65,6 @@ DRAWTITLELST      	DC.L    .MAINTITLES
 ; MAIN TITLE DATA
 ; ---------------------------------------------------------				
 .MAINTITLE
-
 			DC.W 4
 			DC.L MHEADCOL
 
@@ -242,6 +242,8 @@ FLOORDATA			DC.W 4
 				 	
 					DC.W 0 
 		
+
+
 
 
 

@@ -7,10 +7,10 @@ TITLESCRINIT
 ; INITIALIZES THE TITLESCR
 ; INPUT    - NONE
 ; OUTPUT   - NONE
-; MODIFIES - A1, A0, D1, D0
+; MODIFIES - NONE
 ; ---------------------------------------------------------	
-	MOVEM.L D0-D1, -(A7)
-	MOVEM.L A0-A1, -(A7)
+;	PLOT OF THE TITLE (NO REDRAWING)	
+	MOVEM.L D0/D1/D5/D6/A0/A2,-(A7)
 
 	MOVE.B #11,D0           ; SET FIRST SUBHEADING POS
 	MOVE.W #S1COORD, D1
@@ -21,7 +21,7 @@ TITLESCRINIT
 	MOVE.B #0,D0
 	TRAP   #15
 	
-	MOVE.B #11,D0           ; SET FIRST SUBHEADING POS
+	MOVE.B #11,D0           ; SET SECOND SUBHEADING POS
 	MOVE.W #S2COORD, D1
 	TRAP   #15
 	
@@ -32,44 +32,60 @@ TITLESCRINIT
 	
 	CLR.W 	D5               ; NO OFFSET NEEDED
 	CLR.W 	D6               ; NO OFFSET NEEDED
-	LEA	DRAWTITLELST,A1  ; TAKE THE LIST DIRECTION
-	MOVE.L (A1)+,A0          ; PUT THE FIRST OBJECT IN A0 AND UPDATE
+	LEA	DRAWTITLELST,A0  ; TAKE THE LIST DIRECTION
+	MOVE.L (A0)+,A2          ; PUT THE FIRST OBJECT IN A0 AND UPDATE
 	JSR DRAWSR
-	MOVE.L (A1),A0           ; PUT THE SECOND OBJECT IN A0
+	MOVE.L (A0),A2           ; PUT THE SECOND OBJECT IN A0
 	JSR DRAWSR
 	
-	SUBA.L A0,A0
-	SUBA.L A0,A0
 	
-	JSR PILLINIT
-	JSR PILLPLOT
-	
-	MOVEM.L (A7)+, A0-A1
-	MOVEM.L (A7)+,D0-D1
+	JSR PILLINIT             ; INIT THE PILL
+	JSR PILLPLOT             ; DRAW THE PILL HIDDEN BUFFER
+	JSR SCRUPDT              ; SWITCH BUFFERS	
+		
+	MOVEM.L (A7)+,A0/A2/D5/D6/D0/D1
 	
 	RTS
 
+
 ; ---------------------------------------------------------
 TITLESCRUPDT
-; UPDATE THE TITLESCR
-; INPUT    -
-; OUTPUT   -
-; MODIFIES -
-; ---------------------------------------------------------	
+; UPDATES THE TITLESCRPILL
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; ---------------------------------------------------------		
+	JSR PILLPLOT              ; DELETE LAST PILL HIDDEN BUFFER
+	JSR PILLUPDT              ; UPDATE PILL POS
+	JSR PILLPLOT              ; DRAW THE NEW PILL HIDDEN BUFFER	
+	
 	RTS
 	
 
 ; ---------------------------------------------------------
 TITLESCRPLOT
-; PLOT THE TITLESCR
-; INPUT    -
-; OUTPUT   -
-; MODIFIES -
+; UPDATES AND PLOT THE TITLESCRPILL
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
 ; ---------------------------------------------------------	
+	JSR SCRUPDT               ; SWITCH BUFFERS TO SHOW CHANGES
+
 	RTS
 	
 		
 	
+
+
+
+
+
+
+
+
+
+
+
 
 
 

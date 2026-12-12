@@ -9,23 +9,21 @@ INIT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; -----------------------------------------------------------
+			JSR SCRINIT
+        	JSR FILEINIT
+        	JSR KBDINIT
         
-		JSR SCRINIT
-        JSR FILEINIT
-        
-        
-       	MOVE.W SR,-(A7)  				; SAVE SR IN STACK
-       	ANDI.W #$DFFF,(A7)              ; SET USER MODE
-       	RTE
+       		MOVE.W SR,-(A7)  				; SAVE SR IN STACK
+      	 	ANDI.W #$DFFF,(A7)              ; SET USER MODE
+     	  	RTE
    
 ; ----------------------------------------------------------
 SCRINIT
-; INITIALIZES THE SCREEN
+; INITIALIZES THE SCREEN AND ACTIVATES DOUBLE BUFFER
 ; INPUT    - NONE
 ; OUTPUT   - NONE
-; MODIFIES - D0,D1
+; MODIFIES - NONE
 ; -----------------------------------------------------------
-
 			MOVEM.L D0-D1,-(A7)
 			
             MOVE.B  #33,D0					  ; SET SCREEN RESOLUTION
@@ -37,29 +35,117 @@ SCRINIT
             
             MOVE.B #11, D0				      ; CLEAR SCREEN
             MOVE.W #$FF00, D1
-            TRAP #15
+            TRAP   #15
+            
+            MOVE.B #92,D0                     ; ACTIVATE DOUBLE BUFFER
+            MOVE.B #17,D1
+            TRAP   #15
             
             MOVEM.L (A7)+,D0-D1
             
             RTS
-                  
-   
+; ----------------------------------------------------------
+SCRUPDT ; (!trap o no?, falta para que esté igual que borre pantalla, ver como va)
+; SWITCHES THE DOUBLE BUFFER
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; -----------------------------------------------------------
+			MOVE.L D0,-(A7)
+			
+			MOVE.B #94,D0
+			TRAP   #15
+		
+			MOVE.L (A7)+,D0
+				
+			RTS   
+	
+
+            
+; ----------------------------------------------------------
+KBDINIT
+; INITIALIZES THE KEYBOARD
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; -----------------------------------------------------------
+			CLR.B (KBDVAL)
+            CLR.B (KBDEDGE)
+			RTS		
+; ----------------------------------------------------------
+KBDUPDATES ; (!trap o no?)
+; UPDATES KEYBOARD INFO: ALL THE INFORMATION WILL FINALLY
+; BE STORED IN A BYTE -> 1 = PRESSED | 0 = NOT PRESSED
+; 7: SPACEBAR
+; 6: ENTER 
+; 5: W (UP)
+; 4: A (LEFT)
+; 3: D (RIGHT)
+; 2, 1 AND 0: NOT USED YET
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; -----------------------------------------------------------
+			MOVEM.L D0-D3,-(A7)
+			CLR.B D2
+			; READ FIRST PART
+			MOVE.B #19,D0
+			MOVE.L #KBDSPACE<<24|KBDENTER<<16|KBDW<<8|KBDA,D1
+			TRAP   #15
+			
+			; CONVERT TO DESIRED FORAMT
+			MOVE.W #3,D3
+.LOOP1		LSL.L #8,D1
+			ROXL.B #1,D2
+			DBRA.W D3,.LOOP1
+			
+			; READ SECOND PART
+			MOVE.L #KBDD<<24,D1
+			TRAP   #15
+			
+			; CONVERT TO DESIRED FORAMT
+			MOVE.W #3,D3
+.LOOP2		LSL.L #8,D1
+			ROXL.B #1,D2
+			DBRA.W D3,.LOOP2
+
+			; CALCULATE KBDEDGE 
+			MOVE.B (KBDVAL),D0
+			NOT.B D0
+			AND.B D2,D0
+			MOVE.B D0,(KBDEDGE)
+			
+			; STORE KBDVAL
+			MOVE.B D2,(KBDVAL)
+			
+			MOVEM.L (A7)+,D0-D3
+			
+			RTS
+			
+
+
 ; ----------------------------------------------------------
 FILEINIT
 ; CLOSES ALL THE OPENED FILE
 ; INPUT    - NONE
 ; OUTPUT   - NONE
-; MODIFIES - D0
+; MODIFIES - NONE
 ; -----------------------------------------------------------
+			MOVE.L D0,-(A7)
 
-		MOVEM.L D0,-(A7)
+		    MOVE.B #50,D0
+      		TRAP    #15
+        
+    		MOVE.L (A7)+,D0
+        
+        	RTS    
 
-        MOVE.B #50,D0
-        TRAP    #15
-        
-        MOVEM.L (A7)+,D0
-        
-        RTS
+   
+
+
+
+
+
 
 
 

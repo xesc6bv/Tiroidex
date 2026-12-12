@@ -49,7 +49,7 @@ MAPPLOT
 ; MODIFIES -
 ; ---------------------------------------------------------	
 
- 	MOVEM.L D0-D6/A0,-(A7)           ;STORE REGISTERS
+ 	 MOVEM.L D0-D6/A0,-(A7)          ;STORE REGISTERS
 	 MOVE.W  #GRDWIDTH*GRDHEIGH-1,D0 ;GRID ITERATOR
 	 MOVE.W	  #GRDWIDTH,D1	   ;MAX WIDTH
 	 MOVE.W	  #GRDHEIGH,D2	   ;MAX HEIGHT
@@ -71,7 +71,7 @@ MAPPLOT
 	
 	CMP.W	D1,D3
 	BEQ	.HEIGHTSUM
-	DBRA  D0,.LOOP                ; LOOP FOR ALL CELLS
+	DBRA  D0,.LOOP                  ; LOOP FOR ALL CELLS
 
 .HEIGHTSUM
 	MOVE.W  #0,D3                   ; RESTART WIDTH
@@ -87,6 +87,10 @@ MAPPLOT
 		
 		
 	
+
+
+
+
 
 
 

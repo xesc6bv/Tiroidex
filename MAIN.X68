@@ -1,7 +1,7 @@
 ; ===========================================================
 ; TITLE    : TIROIDEX
 ; AUTHOR 1 : FRANCESC BRUQUETAS VERA
-; AUTHOR 2 : ALEJANDRO CASTILLA CUï¿½LLAR
+; AUTHOR 2 : ALEJANDRO CASTILLA CUÉLLAR
 ; ===========================================================
 
     ORG    $1000
@@ -34,48 +34,85 @@ START
 ; - INITIALIZATION -----------------------------------------
 
 	JSR     INIT
-	;JSR		TITLESCRINIT
-	;JSR		MAPINIT
-	;JSR		PLAYERINIT
-	;JSR		SLPBARINIT
+	JSR		FILE	
+	CLR.B 	(GAMESTATE)
 	
-	JSR 	MAPPLOT
-	
-	JSR		FILE
-	;JSR    DRAWFIRST
-	;JSR     DRAWFLOOR
-	
-	MOVE.W	#416,D6
-	MOVE.W	#400,D7
-	
-	JSR		SPRITEDRAWINGDEF
-	
+	JSR		TITLESCRINIT
+	JSR		MAPINIT	
+	JSR		PLAYERINIT
+	JSR		SLPBARINIT
 	
 .LOOP
 	
 ; - UPDATE -------------------------------------------------	
+
+    JSR 	KBDUPDATES 				    ; READ INPUT DEVICES
     
-    ; READ INPUT DEVICES - NO DRAWING
-    ; UPDATE GAME LOGIC - NO DRAWING
+    TST.B 	(GAMESTATE)				    ; CHECK GAMESTATE (! TUTORIAL IS NOT CONSIDERED YET)
+    BNE   	.UPDT_GAME				    ; 0 = TITLE (T) | 1 = GAME (G)
+    
+.UPDT_TITLE
+	BTST.B 	#7,(KBDVAL)				    ; CHECK IF SPACEBAR IS PRESSED
+	BEQ 	.RUN_TITLE				    ; IF NOT, GO TO TITLE (T)
+	
+	; TRANSITION TO THE GAME (G)
+	MOVE.B  #1,(GAMESTATE)
+	MOVE.B  #92,D0                      ; ACTIVATE PEN DRAW MODE (G)
+	MOVE.B  #4,D1
+	TRAP    #15
+	
+	MOVE.W  #11,D0 						; CLEAR THE WINDOW (G)
+	MOVE.L  #$FF00,D1					; (! MAYBE THAT WILL BE A SR)
+	TRAP    #15
+	
+	BRA 	.UPDT_GAME					; SKIP TITLE DRAWING (G)
+    
+.RUN_TITLE        
+	JSR 	TITLESCRUPDT				; RUN TITLE LOGIC (T)
+	BRA 	.SYNC
+	
+.UPDT_GAME
+	; GAME RELATED SUBROUTINES (WITHOUT PLOT)
     
 ; - SYNC ---------------------------------------------------
-    
-    ; AVOID INCOMPATIBILITIES BETWEEN DRAWING SPEED AND INPUT READING SPEED
+
+.SYNC
+    MOVE.B 	#23,D0
+	MOVE.L 	#1,D1 						; THIS STRATEGY IS WRONG!!!
+	TRAP   	#15
     
 ; - PLOT ---------------------------------------------------
-
-	; DRAWING ALL THE GAME - NO UPDATE  
-
-	BRA .LOOP   
-    
+ 
+	TST.B 	(GAMESTATE)					; CHECK GAMESTATE
+	BNE   	.PLOT_GAME
+ 
+.PLOT_TITLE
+	JSR 	TITLESCRPLOT				; RUN TITLE PLOT (T)
+	BRA 	.LOOP   
+	
+.PLOT_GAME
+	JSR 	MAPPLOT
+	MOVE.W	#416,D6
+	MOVE.W	#400,D7
+	JSR		SPRITEDRAWINGDEF
+	JSR 	SCRUPDT
+	BRA 	.LOOP						; RUN GAME PLOT (G)
+	
     SIMHALT
     
 ; - VARIABLES INCLUDES -------------------------------------
     
-    INCLUDE "VARS.X68"                   ; GENERAL VARIABLES
-    INCLUDE "SYSVARS.X68"                 ; SYSTEM VARIABLES
+    INCLUDE "VARS.X68"                 	 ; GENERAL VARIABLES
+    INCLUDE "SYSVARS.X68"                ; SYSTEM VARIABLES
     
     END    START       
+
+
+
+
+
+
+
 
 
 

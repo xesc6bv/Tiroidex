@@ -12,7 +12,6 @@ DRAWFIRST
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ----------------------------------------------------------
-
 			MOVEM.L A0-A2/D7,-(A7)	;SAVE OLD A2 ON STACK BEFORE USING IT
 			LEA	DRAWLST1,A1         ;GET POINTER TO EVERYTHING WE NEED TO DRAW
 				
@@ -33,8 +32,7 @@ DRAWFLOOR
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ----------------------------------------------------------
-
-			
+			MOVEM.L A0/D5/D7,-(A7)
 			LEA	FLOORDATA,A0
 			MOVE.W #0,D7
 .LOOP_DRW2	
@@ -48,6 +46,9 @@ DRAWFLOOR
             CMP.W   #LENGTH2,D7          
             BLT    .LOOP_DRW2      ; LOWER THAN LENGTH1 KEEP
 								   ; ITERATING
+								  
+			MOVEM.L (A7)+,D7/D5/A0				
+				  
 			RTS
 
 
@@ -63,7 +64,6 @@ DRAWSR
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ----------------------------------------------------------
-		
 			MOVEM.L D0-D4/A0-A2,-(A7)
 			
 .LOOP		MOVE.W  (A2)+,D0   		; COMMAND ID
@@ -120,6 +120,10 @@ DRAWSR
 .END        MOVEM.L (A7)+,D0-D4/A0-A2
 
             RTS
+
+
+
+
 
 
 

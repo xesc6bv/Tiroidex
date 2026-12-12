@@ -63,9 +63,8 @@ SPRITEDRAWINGDEF
 ; OUTPUT   - 
 ; MODIFIES - 
 ; ----------------------------------------------------------
-
-			LEA BUFFER1,A0
 			MOVEM.L	D6/D7,-(A7)
+			LEA BUFFER1,A0
 			MOVE.W	(A0)+,D6	; IMAGE WIDTH
 			MOVE.W	(A0)+,D7	; IMAGE HEIGHT
 			
@@ -95,7 +94,7 @@ NEXT2
 			
 			; NEEDED D1.W = LX, D2.W = UY, D3.W = RX, D4.W = LY
 		
-			MOVEM.L D3-D6,-(A7)      ;MOVES D3/D4/D5 TO STACK
+			MOVEM.L D3-D6,-(A7)         ;MOVES D3/D4/D5 TO STACK
 			LSL #1,D4                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
 			LSL #1,D3                   ;LSL TO DRAW IMAGE 2 TIMES BIGGER
 			MOVE.L  D4,D1               
@@ -135,7 +134,11 @@ HEIGHT_CHECK2
 			ADDQ.W #1,D3              ;IF ALL THE ROWS ARE DRAWN GO TO NEXT ROW
 			BRA	HEIGHT2
 			
-FINAL2  			RTS
+FINAL2  	
+		MOVEM.L (A7)+,D6/D7
+		RTS
+
+
 
 
 

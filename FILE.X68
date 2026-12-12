@@ -20,7 +20,7 @@ FILEOPENING
 FILEREADING1
 
             LEA     BUFFER1,A1
-            MOVE.L  #37332,D2
+            MOVE.L  #516,D2
             MOVE.B  #53,D0
             TRAP    #15        
             RTS
@@ -33,6 +33,7 @@ FILECLOSING
            RTS
            
          
+
 
 
 

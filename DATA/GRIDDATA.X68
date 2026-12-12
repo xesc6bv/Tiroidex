@@ -26,6 +26,7 @@ MAPDATA     DC.W    $01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,
 
 
 
+
 *~Font name~Courier New~
 *~Font size~10~
 *~Tab type~1~

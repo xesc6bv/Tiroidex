@@ -7,7 +7,8 @@
 ; -----------------------------------------------------------------------------
 
 S1STR DC.B 'PRESS ENTER TO LET YOUR SUBCONSCIOUS FREE',0
-S2STR DC.B 'PRESS SPACE TO GET UP',0
+S2STR DC.B 'PRESS SPACE TO WAKE UP',0
+
 *~Font name~Courier New~
 *~Font size~12~
 *~Tab type~0~
