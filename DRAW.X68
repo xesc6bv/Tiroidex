@@ -16,6 +16,7 @@ DRAWFIRST
 			LEA	DRAWLST1,A1         ;GET POINTER TO EVERYTHING WE NEED TO DRAW
 				
 .LOOP_DRW			
+
 			MULU.W #4,D7
 			MOVE.L  (A1,D7.W),A2	; POINTER TO ACTUAL ADRESS 
            
@@ -23,35 +24,6 @@ DRAWFIRST
 			
 			MOVEM.L (A7)+,A0-A2/D7	;RESTORE OLD REGISTERS
 			RTS
-
-; ----------------------------------------------------------
-DRAWFLOOR
-
-; DRAWS THE FLOOR
-; INPUT    - 
-; OUTPUT   - NONE
-; MODIFIES - NONE
-; ----------------------------------------------------------
-			MOVEM.L A0/D5/D7,-(A7)
-			LEA	FLOORDATA,A0
-			MOVE.W #0,D7
-.LOOP_DRW2	
-					
-			MOVEM.L A0,-(A7)
-			JSR DRAWSR
-			MOVEM.L (A7)+,A0
-			
-			ADDQ.W  #1,D7
-			ADD.W	#50,D5
-            CMP.W   #LENGTH2,D7          
-            BLT    .LOOP_DRW2      ; LOWER THAN LENGTH1 KEEP
-								   ; ITERATING
-								  
-			MOVEM.L (A7)+,D7/D5/A0				
-				  
-			RTS
-
-
 
 
 ; ----------------------------------------------------------
@@ -120,6 +92,7 @@ DRAWSR
 .END        MOVEM.L (A7)+,D0-D4/A0-A2
 
             RTS
+
 
 
 
