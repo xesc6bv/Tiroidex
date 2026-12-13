@@ -9,7 +9,7 @@ MAPINIT
 ; OUTPUT   -
 ; MODIFIES -
 ; ---------------------------------------------------------	
-	 MOVE.B  #0,(CHMAP)
+	 MOVE.B  #1,(CHMAP)
 	 MOVEM.L D0/A0,-(A7)             ; STORE REGISTERS
             MOVE.W  #GRDWIDTH*GRDHEIGH-1,D0 ; GRID ITERATOR
             LEA     GRDDATA,A0              ; GRID POINTER
