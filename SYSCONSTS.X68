@@ -10,10 +10,10 @@ SCRHEIGH	EQU	480 	; Screen Height
 ; - KEYCODES ----------------------------------------------
 
 KBDSPACE	EQU	' '
-KBDENTER	EQU	$0D
-KBDW	EQU	'W'
 KBDA	EQU	'A'
 KBDD	EQU	'D'
+KBDENTER	EQU	$0D
+
 
 
 

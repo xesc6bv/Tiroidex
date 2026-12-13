@@ -75,39 +75,27 @@ KBDINIT
 ; ----------------------------------------------------------
 KBDUPDATES ; (!trap o no?)
 ; UPDATES KEYBOARD INFO: ALL THE INFORMATION WILL FINALLY
-; BE STORED IN A BYTE -> 1 = PRESSED | 0 = NOT PRESSED
-; 7: SPACEBAR
-; 6: ENTER 
-; 5: W (UP)
-; 4: A (LEFT)
-; 3: D (RIGHT)
-; 2, 1 AND 0: NOT USED YET
+; BE STORED IN 2 BITS -> 01 = PRESSED | 00 = NOT PRESSED
+; 0-1 (BTST,0): D
+; 2-3 (BTST,2): A
+; 4-5 (BTST,4): ENTER
+; 6-7 (BTST,6): SPACE
 ; INPUT    - NONE
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; -----------------------------------------------------------
 			MOVEM.L D0-D3,-(A7)
 			CLR.B D2
-			; READ FIRST PART
+			; READ FIRST PART (SECOND DON'T NEEDED)
 			MOVE.B #19,D0
-			MOVE.L #KBDSPACE<<24|KBDENTER<<16|KBDW<<8|KBDA,D1
+			MOVE.L #KBDSPACE<<24|KBDENTER<<16|KBDA<<8|KBDD,D1
 			TRAP   #15
 			
-			; CONVERT TO DESIRED FORAMT
 			MOVE.W #3,D3
-.LOOP1		LSL.L #8,D1
+.LOOP1		LSL.B #1,D2
+			LSL.L #8,D1
 			ROXL.B #1,D2
 			DBRA.W D3,.LOOP1
-			
-			; READ SECOND PART
-			MOVE.L #KBDD<<24,D1
-			TRAP   #15
-			
-			; CONVERT TO DESIRED FORAMT
-			MOVE.W #3,D3
-.LOOP2		LSL.L #8,D1
-			ROXL.B #1,D2
-			DBRA.W D3,.LOOP2
 
 			; CALCULATE KBDEDGE 
 			MOVE.B (KBDVAL),D0
@@ -141,6 +129,9 @@ FILEINIT
         	RTS    
 
    
+
+
+
 
 
 
