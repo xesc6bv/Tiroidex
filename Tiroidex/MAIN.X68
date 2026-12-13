@@ -60,7 +60,7 @@ START
 	MOVE.B  #92,D0                      ; ACTIVATE PEN DRAW MODE (G)
 	MOVE.B  #4,D1
 	TRAP    #15
-	
+	JSR		SCRCLR 
 	BRA 	.UPDT_GAME					; SKIP TITLE DRAWING (G)
     
 .RUN_TITLE        
@@ -75,7 +75,7 @@ START
 
 .SYNC
     MOVE.B 	#23,D0
-	MOVE.L 	#0,D1 						; THIS STRATEGY IS WRONG!!!
+	MOVE.L 	#1,D1 						; THIS STRATEGY IS WRONG!!!
 	TRAP   	#15
     
 ; - PLOT ---------------------------------------------------
@@ -88,12 +88,14 @@ START
 	BRA 	.LOOP   
 	
 .PLOT_GAME
+	TST.B 	(CHMAP)						
+	BEQ 	.PLOT_DFLT					; IF THE MAP DOESN'T CHANGE
+.PLOT_FIRST								; DON'T PLOT IT
 	JSR 	MAPPLOT
+	MOVE.B  #0,(CHMAP)
+.PLOT_DFLT
 	JSR		PLAYERPLOT
 	JSR 	SCRUPDT
-	MOVE.W  #11,D0 						; CLEAR THE WINDOW (G)
-	MOVE.L  #$FF00,D1					; (! MAYBE THAT WILL BE A SR)
-	TRAP    #15
 	BRA 	.LOOP						; RUN GAME PLOT (G)
 	
     SIMHALT
@@ -154,6 +156,7 @@ START
 
 
 >>>>>>> Stashed changes
+
 
 *~Font name~Courier New~
 *~Font size~12~

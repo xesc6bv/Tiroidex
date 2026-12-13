@@ -2,6 +2,14 @@
 ; GAME AND BLOCKS CONSTANTS
 ; =========================================================
 
+; - FILE RELATED CONSTANTS -------------------------------- 
+
+FILEDIRECTION1  DC.B 'IMG\walk1.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER1         DS.B 516                 ; CH FILE SIZE
+				DS.W 0
+
 ; - GRID RELATED CONSTANTS --------------------------------   
 GRDWPOW     EQU    4             ; BASE 2 EXPONENT OF GRID WIDTH
 GRDCPOW     EQU    4             ; BASE 2 EXPONENT OF CELL SIZE
@@ -56,6 +64,7 @@ PLJUMP1		EQU 3			  ; PROVISIONAL JUMP1 POWER
 PLJUMP2 	EQU 6			  ; PROVISIONAL JUMP2 POWER
 PLPOSXI		EQU 400			  ; PLAYER POS X INIT
 PLPOSYI		EQU 416			  ; PLAYER POS Y INIT
+
 
 
 

@@ -59,8 +59,22 @@ SCRUPDT ; (!trap o no?, falta para que esté igual que borre pantalla, ver como v
 			MOVE.L (A7)+,D0
 				
 			RTS   
-	
-
+; ----------------------------------------------------------
+SCRCLR 
+; CLEAN THE WHOLE SCREEN
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; -----------------------------------------------------------
+			MOVEM.L D0-D1,-(A7)
+			
+			MOVE.B #11,D0
+			MOVE.L #$FF00,D1
+			TRAP #15
+			
+			MOVEM.L (A7)+,D1-D0
+			
+			RTS
             
 ; ----------------------------------------------------------
 KBDINIT
@@ -129,6 +143,7 @@ FILEINIT
         	RTS    
 
    
+
 
 
 
