@@ -59,7 +59,6 @@ MAPPLOT
 	 MOVE.W	  #0,D6	   ;Y OFFSET
 	 
 	 
-            LEA     MAPDATA,A0              ; GRID POINTER
             LEA     MAP1DATA,A0              ; GRID POINTER
 .LOOP       MOVE.W  (A0)+,D7                ; GET VALOR OF GRID
    	 BEQ     .CONT                   ; IF 0 DONT DRAW
@@ -88,6 +87,7 @@ MAPPLOT
 		
 		
 	
+
 
 
 

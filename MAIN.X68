@@ -1,7 +1,7 @@
 ; ===========================================================
 ; TITLE    : TIROIDEX
 ; AUTHOR 1 : FRANCESC BRUQUETAS VERA
-; AUTHOR 2 : ALEJANDRO CASTILLA CUÉLLAR
+; AUTHOR 2 : ALEJANDRO CASTILLA CUï¿½LLAR
 ; ===========================================================
 
     ORG    $1000
@@ -75,7 +75,7 @@ START
 
 .SYNC
     MOVE.B 	#23,D0
-	MOVE.L 	#1,D1 						; THIS STRATEGY IS WRONG!!!
+	MOVE.L 	#0,D1 						; THIS STRATEGY IS WRONG!!!
 	TRAP   	#15
     
 ; - PLOT ---------------------------------------------------
@@ -148,6 +148,12 @@ START
 
 
 
+
+<<<<<<< Updated upstream
+=======
+
+
+>>>>>>> Stashed changes
 
 *~Font name~Courier New~
 *~Font size~12~
