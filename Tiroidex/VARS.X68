@@ -5,9 +5,11 @@
 ; - PLAYER RELATED VARIABLES --------------------------------
 
 PLPOSX	 		DS.W 1 					 ; PLAYER X COORDINATE
-PLPOSY			DS.W 1					 ; PLAYER Y COORDINATE
+PLPOSY			DS.L 1					 ; PLAYER Y COORDINATE
 PLNEWX	 		DS.W 1 					 ; NEW X COORDINATE
-PLNEWY			DS.W 1					 ; NEW Y COORDINATE
+PLNEWY			DS.L 1					 ; NEW Y COORDINATE
+PLVELY			DS.L 1					 ; PLAYER VELOCITY
+ON_GROUND		DS.W 1					 ; FLAG TO SEE IF PLAYER IS ON GROUND
 
 ; - TITLE SCREEN RELATED VARIABLES --------------------------
 
@@ -22,6 +24,9 @@ PILLDIRE		DS.B 1					 ; 0 = DW | 1 = UP
 CHMAP			DS.B 1					 ; 0 = NO CH | 1 = CH	
 				DS.W 0	
 	
+
+
+
 
 
 
