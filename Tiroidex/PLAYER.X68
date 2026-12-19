@@ -12,6 +12,7 @@ PLAYERINIT
 	MOVE.W	#PLPOSXI,(PLPOSX)
 	MOVE.L #PLPOSYI<<16,(PLPOSY)
 	MOVE.L #0,PLVELY
+	CLR.W (PLVELX)
 	CLR.W ON_GROUND
 	RTS
 	
@@ -44,23 +45,13 @@ PLAYERACC
 ; MODIFIES - D4,D7
 ; -----------------------------------------------------------------------------	
 
-	MOVEM.L D4-D6,-(A7)
-            ADD.L   #GRAVITY,(PLVELY)   	; ACCELERATE
-            CMP.L	#MAXFALL,(PLVELY)
-            BLT	.NOMAX
-            MOVE.L	#MAXFALL,(PLVELY)
-            
-.NOMAX	
-            MOVE.L	PLNEWY,D4
-            ADD.L	(PLVELY),D4
-            MOVE.L  D4,(PLNEWY)         	; PROPOSE NEW Y
-            MOVE.W  PLPOSX,D5         	; GET X
-            MOVE.L  D4,D6                ; COPY Y
-            SWAP    D6                   ; GET INTEGER PART OF Y
-            MOVE.L  D4,PLPOSY         ; STORE Y
-            MOVEM.L (A7)+,D4-D6
-            RTS
+	ADD.L   #GRAVITY,(PLVELY)       
+            CMP.L   #MAXFALL,(PLVELY)       
+            BLT     .NOMAX
+            MOVE.L  #MAXFALL,(PLVELY)       
 
+.NOMAX
+            RTS
 
 
 ; ---------------------------------------------------------
@@ -70,42 +61,108 @@ PLAYERUPDT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
-	MOVEM.L D0-D2/A0,-(A7)
+	MOVEM.L D0-D2/D5/A0,-(A7)
 	MOVE.W (PLPOSX),(PLNEWX)
-	JSR PLAYERGRAVITY
-	MOVE.L (PLPOSY),(PLNEWY)
-	MOVE.L	PLNEWY,D0
-	ADD.L	(PLVELY),D0
-	MOVE.L D0,(PLNEWY)
-	CLR.L D0
+	CMP #0,(ON_GROUND)
+	BEQ  .ON_GROUND
+	MOVE.W (PLVELX),D5
+	ADD.W     D5,(PLNEWX)
+	CLR     D5
 	
-	JSR 	KBDUPDATES          ; READ INPUT DEVICES
+.ON_GROUND	
+	MOVE.L (PLPOSY),(PLNEWY)
+	JSR     PLAYERGRAVITY           ;
+
+
+
+
+
+            MOVE.L  (PLPOSY),D0             ; 
+            ADD.L   (PLVELY),D0             ; 
+            MOVE.L  D0,(PLNEWY)             ;
+            CMP.L   #416<<16,(PLNEWY)
+            BLT     .NOFLOOR
+            CLR.L   (PLVELY)
+            CLR.W (ON_GROUND)
+.NOFLOOR	JSR 	KBDUPDATES          ; READ INPUT DEVICES
 	BTST.B #0,(KBDVAL)
 	BEQ 	.GO_LEFT
 .GO_RIGHT
 ;	IF MOVING TO RIGHT
+            CMP.W #1,(CHARGING)
+            BEQ  .GO_UP
+             CMP.W #1,(ON_GROUND)
+            BEQ  .GO_UP
 	ADDQ 	#3,(PLNEWX)
 	BRA 	.GO_UP
 .GO_LEFT
 ;	IF MOVING TO LEFT
 	BTST.B 	#2,(KBDVAL)
 	BEQ 	.GO_UP
+	CMP.W #1,(CHARGING)
+            BEQ  .GO_UP
+            CMP.W #1,(ON_GROUND)
+            BEQ  .GO_UP
 	SUBQ 	#3,(PLNEWX)
 .GO_UP
 ;	IF MOVING UP
 	BTST.B 	#6,(KBDVAL)
-	BEQ .EVALUATE
+	BEQ .NOT_PRESSED
+	 
+            
 	CMP.W	#0,(ON_GROUND)
-	BNE	.EVALUATE
-	ADD.L	#JUMPSPEED,(PLVELY)
-	MOVE.W	#1,ON_GROUND
+	BNE	.EVALUATE_X
+	MOVE.W  #1,(CHARGING)
+	CMP.L #11,(PLYCHARGEY)
+            BGE .NOINIT
+            MOVE.L  #11,(PLYCHARGEY)
+.NOINIT	
+	ADD.L	#1,(PLYCHARGEY)
+	BRA	.EVALUATE_X
 	
+.NOT_PRESSED
+	; Bit 6 = 0 -> Si estaba cargando, dispara el salto
+	CMP.W	#1,(CHARGING)
+	BEQ.S	.JUMP
+	BRA	.EVALUATE_X
 	
+.JUMP     CLR.W (PLVELX)
+          CMP.L    #MAXJUMP,(PLYCHARGEY) 
+           BHI      .MAXJUMP 
+           MOVE.L   (PLYCHARGEY),D5     
+          
+            NEG.L   D5
+           ASL.L   #8,D5
+           ASL.L   #8,D5
+         
+           
+           MOVE.L   D5,(PLVELY)
+           MOVE.W  #0,(CHARGING)
+           MOVE.W #1,(ON_GROUND)
+           CLR.L (PLYCHARGEY)
+           BRA .EVALUATE_LR
 
-	
+
+.MAXJUMP   CLR.W (PLVELX)
+           MOVE.W  #0,(CHARGING)
+          	MOVE.L  #MAXJUMPSPEED,(PLVELY)
+          	MOVE.W #1,(ON_GROUND)
+          	CLR.L (PLYCHARGEY)
+          	
+          	
+.EVALUATE_LR  BTST.B #0,(KBDVAL)
+          	BEQ 	.LEFT
+          	MOVE.W #JUMPSPDX,(PLVELX)
+          	
+.LEFT     BTST.B 	#2,(KBDVAL)
+           BEQ .EVALUATE_X
+          	MOVE.W #-JUMPSPDX,(PLVELX)
+          	
+          	
 	
 ;	EVALUATE IF ITS POSIBLE MOVING
-.EVALUATE	
+.EVALUATE_X	
+            
 	LEA 	CORNERS,A0 	; TAKE THE X, Y CORNERS OFFSETS
 	MOVE.W #3,D2
 	
@@ -113,18 +170,49 @@ PLAYERUPDT
 ;	CALCULATE PROVISIONAL NEW POSX,Y FOR EACH CORNER
 	MOVE.W 	(PLNEWX),D0
 	ADD.W	(A0)+,D0
-	MOVE.L	(PLNEWY),D1
+	MOVE.L (PLPOSY),D1
 	SWAP	D1
 	ADD.W	(A0)+,D1
 	BSR 	CHECK
-	BNE 	.END
+	BNE 	.STOP_X
 	DBRA	D2,.LOOP
 	
 ;	IF MOVMENT IS POSSIBLE, UPDATE
 	MOVE.W (PLNEWX),(PLPOSX)
-	MOVE.L (PLNEWY),(PLPOSY)
-.END
-	MOVEM.L (A7)+,D0-D2/A0
+	BRA  .EVALUATE_Y
+	
+.STOP_X
+           NEG.W   (PLVELX)	
+	
+.EVALUATE_Y    
+            LEA 	CORNERS,A0 	; TAKE THE X, Y CORNERS OFFSETS
+	MOVE.W #3,D2
+	
+.LOOP2
+;	CALCULATE PROVISIONAL NEW POSX,Y FOR EACH CORNER
+	MOVE.W 	(PLPOSX),D0
+	
+	ADD.W	(A0)+,D0
+	MOVE.L (PLNEWY),D1
+	SWAP	D1
+	ADD.W	(A0)+,D1
+	BSR 	CHECK
+	BNE 	.HIT_Y
+	DBRA	D2, .LOOP2
+
+           MOVE.L (PLNEWY),(PLPOSY)
+           BRA.S .END
+           
+.HIT_Y
+	TST.L	(PLVELY)
+	BMI.S	.END			; Si sub�a (velocidad negativa), solo frena techo
+	CLR.L	(PLVELY)
+	CLR.W	(ON_GROUND)
+	CLR.W (PLVELX)
+	
+
+
+.END	MOVEM.L (A7)+,D0-D2/D5/A0
 	RTS
 	
 ; ---------------------------------------------------------
@@ -141,7 +229,7 @@ CHECK
 	MULU.W	#40,D1               ; ROW * 20 CELLS * 2 BYTES
 	ADD.W	D0,D0                ; COLUMN * 2 BYTES
 	ADD.W	D0,D1                ; ADD THE ROW ELEMENTS UNTIL REACH THE POS
-	LEA 	MAP1DATA,A1
+	LEA 	MAP2DATA,A1
 	TST.W 	(A1,D1.W)            ; IF >= 1, NOT POSSIBLE
 	RTS
 
@@ -172,6 +260,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 
