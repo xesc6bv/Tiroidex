@@ -11,9 +11,13 @@ PLAYERINIT
 ; ---------------------------------------------------------	
 	MOVE.W	#PLPOSXI,(PLPOSX)
 	MOVE.L #PLPOSYI<<16,(PLPOSY)
-	MOVE.L #0,PLVELY
+	CLR.L (PLVELY)
+	CLR.W (CHARGING)
 	CLR.W (PLVELX)
 	CLR.W (ON_GROUND)
+	CLR.W (PLYCHARGEY)
+	CLR.W (ANIMTIMER)
+	CLR.W (ANIMFRAME)
 	CLR.W (LASTMOVE)
 	RTS
 	
@@ -61,6 +65,8 @@ PLAYERUPDT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
+	MOVE.W (PLPOSX),(PLLSTX)
+	MOVE.L (PLPOSY),(PLLSTY)
 	MOVEM.L D0-D2/D5/A0,-(A7)
 	MOVE.W (PLPOSX),(PLNEWX)
 	CMP #0,(ON_GROUND)
@@ -241,6 +247,23 @@ PLAYERPLOT
 ; ---------------------------------------------------------	
 	MOVEM.L	D0-D7/A0,-(A7)	
 
+
+	MOVE.L #$00000000,D1
+	MOVE.B #80,D0
+	TRAP #15
+	MOVE.B #81,D0
+	TRAP #15
+	MOVE.W (PLLSTX),D1
+	MOVE.L	(PLLSTY),D2
+	SWAP D2
+	MOVE.W D1,D3
+	ADD.W #31,D3
+	MOVE.W D2,D4
+	ADD.W #31,D4
+	MOVE.B #87,D0
+	TRAP #15
+		
+	
 	TST.W	(ON_GROUND)
 	BNE	GROUND
 	TST.W	(CHARGING)
@@ -290,11 +313,6 @@ PLAYERPLOT
 	BLT	.SELECT_FRAME
 	CLR.W	(ANIMFRAME)
 	BRA .SELECT_FRAME
-	
-
-	
-	
-
 
 GROUND
 	MOVE.L	(PLPOSY),D6
@@ -384,6 +402,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 

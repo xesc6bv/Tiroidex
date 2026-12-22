@@ -33,6 +33,7 @@ START
 
 ; - INITIALIZATION -----------------------------------------
 
+	ORI.W	#$0700,SR                  ; 
 	JSR     INIT
 	CLR.B 	(GAMESTATE)
 	
@@ -51,7 +52,7 @@ START
     BNE   	.UPDT_GAME				    ; 0 = TITLE (T) | 1 = GAME (G)
     
 .UPDT_TITLE
-	BTST.B 	#6,(KBDVAL)				    ; CHECK IF SPACEBAR IS PRESSED
+	BTST.B 	#4,(KBDVAL)				    ; CHECK IF SPACEBAR IS PRESSED
 	BEQ 	.RUN_TITLE				    ; IF NOT, GO TO TITLE (T)
 	
 	; TRANSITION TO THE GAME (G)
@@ -59,6 +60,7 @@ START
 	MOVE.B  #92,D0                      ; ACTIVATE PEN DRAW MODE (G)
 	MOVE.B  #4,D1
 	TRAP    #15
+	
 	JSR		SCRCLR 
 	BRA 	.UPDT_GAME					; SKIP TITLE DRAWING (G)
     
@@ -73,9 +75,9 @@ START
 ; - SYNC ---------------------------------------------------
 
 .SYNC
-    MOVE.B 	#23,D0
-	MOVE.L 	#1,D1 						; THIS STRATEGY IS WRONG!!!
-	TRAP   	#15
+	TST.B (SCRINTCT)
+	BEQ	.SYNC
+	CLR.B (SCRINTCT)
     
 ; - PLOT ---------------------------------------------------
  
@@ -105,6 +107,7 @@ START
     INCLUDE "SYSVARS.X68"                ; SYSTEM VARIABLES
     
     END    START       
+
 
 
 

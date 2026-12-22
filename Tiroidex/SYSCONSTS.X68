@@ -4,8 +4,10 @@
 
 ; - SCREEN RELATED CONSTANTS ------------------------------
 
-SCRWIDTH 	EQU	640 	; Screen Width
-SCRHEIGH	EQU	480 	; Screen Height   
+SCRWIDTH 	EQU	640 	; SCREEN WIDTH
+SCRHEIGH	EQU	480 	; SCREEN HEIGHT
+
+FRAMEMSW 	EQU	20	; MS TIMED INTERRUPTION 
 
 ; - KEYCODES ----------------------------------------------
 
@@ -13,6 +15,9 @@ KBDSPACE	EQU	' '
 KBDA	EQU	'A'
 KBDD	EQU	'D'
 KBDENTER	EQU	$0D
+
+
+
 
 
 

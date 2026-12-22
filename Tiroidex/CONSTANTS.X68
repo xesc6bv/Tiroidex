@@ -32,7 +32,7 @@ BUFFER4         DS.B 476               ; CH FILE SIZE
 FILEDIRECTION5  DC.B 'IMG\charge.bin',0   ; CH FILE DIRECTION
                 DS.W 0
                 
-BUFFER5        DS.B 472              ; CH FILE SIZE
+BUFFER5         DS.B 472              ; CH FILE SIZE
 				DS.W 0
 
 					
@@ -43,38 +43,37 @@ BUFFER6         DS.B 496               ; CH FILE SIZE
 				DS.W 0		
 				
 				
-FILEDIRECTION1R  DC.B 'IMG\walk1r.bin',0   ; CH FILE DIRECTION
+FILEDIRECTION1R DC.B 'IMG\walk1r.bin',0   ; CH FILE DIRECTION
                 DS.W 0
                 
-BUFFER1R         DS.B 516                 ; CH FILE SIZE
+BUFFER1R        DS.B 516                 ; CH FILE SIZE
 				DS.W 0
 				
-FILEDIRECTION2R  DC.B 'IMG\walk2r.bin',0   ; CH FILE DIRECTION
+FILEDIRECTION2R DC.B 'IMG\walk2r.bin',0   ; CH FILE DIRECTION
                 DS.W 0
                 
-BUFFER2R         DS.B 512                ; CH FILE SIZE
+BUFFER2R        DS.B 512                ; CH FILE SIZE
 				DS.W 0
 				
-FILEDIRECTION3R  DC.B 'IMG\walk3r.bin',0   ; CH FILE DIRECTION
+FILEDIRECTION3R DC.B 'IMG\walk3r.bin',0   ; CH FILE DIRECTION
                 DS.W 0
                 
-BUFFER3R         DS.B 488                ; CH FILE SIZE
+BUFFER3R        DS.B 488                ; CH FILE SIZE
 				DS.W 0	
 					
 					
-FILEDIRECTION5R  DC.B 'IMG\charger.bin',0   ; CH FILE DIRECTION
+FILEDIRECTION5R DC.B 'IMG\charger.bin',0   ; CH FILE DIRECTION
                 DS.W 0
                 
 BUFFER5R        DS.B 472              ; CH FILE SIZE
 				DS.W 0
 
 					
-FILEDIRECTION6R  DC.B 'IMG\airr.bin',0   ; CH FILE DIRECTION
+FILEDIRECTION6R DC.B 'IMG\airr.bin',0   ; CH FILE DIRECTION
                 DS.W 0
                 
-BUFFER6R         DS.B 496               ; CH FILE SIZE
-				DS.W 0		
-						
+BUFFER6R        DS.B 496               ; CH FILE SIZE
+				DS.W 0				
 				
 IMG1LENGTH		EQU 516
 IMG2LENGTH		EQU 512
@@ -82,12 +81,6 @@ IMG3LENGTH		EQU 488
 IMG4LENGTH		EQU 476
 IMG5LENGTH		EQU 472
 IMG6LENGTH		EQU 496
-
-
-
-
-
-
 
 ; - GRID RELATED CONSTANTS --------------------------------   
 GRDWPOW     EQU    4             ; BASE 2 EXPONENT OF GRID WIDTH
@@ -119,6 +112,7 @@ LLITCO3		EQU $00B67700 ;	BLUE 1
 LLITCO4		EQU $008A3E02 ;	BLUE 2
 
 REJASCO0	EQU	$00424242 ;GREY
+
 ; - DRAWING TITLE SCREEN RELATED CONSTANTS ----------------
 
 MHEADCOL 	EQU $00FFFFFF      ; MAIN HEADING COLOR
@@ -147,16 +141,17 @@ MAXFALL		EQU 10<<16			  ; MAX FALL SPEED
 
 FINDBLOCK   EQU 32<<16          ;USED TO SEE Y VARIABLE
 
-GRAVITY		EQU 5<<16			  ;	GRAVITY
+GRAVITY		 EQU 5<<16			  ;	GRAVITY
 MAXJUMP      EQU 24
 MAXJUMPSPEED EQU (-36)<<16		  ;	TESTING JUMPSPEED
 MINJUMPSPEED EQU (-12)<<16        ;	TESTING JUMPSPEED
-JUMPSPDX      EQU 6
+JUMPSPDX     EQU 6
+
 ; - ANIMATION RELATED CONSTANTS ------------------------------
 
+ANIM_DELAY  EQU     6               ; ANIMATION CHANGES EVERY 3 FRAMES
+NUM_FRAMES  EQU     3               ; 3 SPRITES
 
-ANIM_DELAY  EQU     6               ; Animation changes every 3 frames
-NUM_FRAMES  EQU     3               ; 3 sprites
 
 
 

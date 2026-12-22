@@ -9,7 +9,8 @@ INIT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; -----------------------------------------------------------
-			JSR SCRINIT
+			MOVE.L #SCRTIM,($64)
+
     		FILE FILEDIRECTION1,BUFFER1,IMG1LENGTH
 			FILE FILEDIRECTION2,BUFFER2,IMG2LENGTH
 			FILE FILEDIRECTION3,BUFFER3,IMG3LENGTH
@@ -22,20 +23,24 @@ INIT
 			FILE FILEDIRECTION3R,BUFFER3R,IMG3LENGTH
 			FILE FILEDIRECTION5R,BUFFER5R,IMG5LENGTH
 			FILE FILEDIRECTION6R,BUFFER6R,IMG6LENGTH
-        	JSR KBDINIT
+        	
+			JSR KBDINIT
+        	JSR SCRINIT
         
        		MOVE.W SR,-(A7)  				; SAVE SR IN STACK
-      	 	ANDI.W #$DFFF,(A7)              ; SET USER MODE
+      	 	ANDI.W #$D8FF,(A7)              ; SET USER MODE AND ENABLE INTERRUMPTIONS 
+      	 	
      	  	RTE
    
 ; ----------------------------------------------------------
 SCRINIT
-; INITIALIZES THE SCREEN AND ACTIVATES DOUBLE BUFFER
+; INITIALIZES THE SCREEN, ACTIVATES DOUBLE BUFFER AND ENABLES
+; TIMED INTERRUPT
 ; INPUT    - NONE
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; -----------------------------------------------------------
-			MOVEM.L D0-D1,-(A7)
+			MOVEM.L D0-D3,-(A7)
 			
             MOVE.B  #33,D0					  ; SET SCREEN RESOLUTION
             MOVE.L  #SCRWIDTH<<16|SCRHEIGH,D1 ; WIDTH (HIGH) | HEIGHT (LOW)
@@ -52,11 +57,19 @@ SCRINIT
             MOVE.B #17,D1
             TRAP   #15
             
-            MOVEM.L (A7)+,D0-D1
+            MOVE.B #32,D0					  ; ENABLE TIMED INTERRUPT  
+            MOVE.B #6,D1
+            MOVE.B #$81,D2
+            MOVE.L #FRAMEMSW,D3
+            TRAP   #15
+            
+            CLR.B (SCRINTCT)				  ; CLEAR INTERRUPT COUNTER 
+            
+            MOVEM.L (A7)+,D0-D3
             
             RTS
 ; ----------------------------------------------------------
-SCRUPDT ; (!trap o no?, falta para que est� igual que borre pantalla, ver como va)
+SCRUPDT
 ; SWITCHES THE DOUBLE BUFFER
 ; INPUT    - NONE
 ; OUTPUT   - NONE
@@ -69,7 +82,18 @@ SCRUPDT ; (!trap o no?, falta para que est� igual que borre pantalla, ver como
 		
 			MOVE.L (A7)+,D0
 				
-			RTS   
+			RTS  
+; ----------------------------------------------------------
+SCRTIM
+; TIMED INTERRUPT SERVICE ROUTINE
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; -----------------------------------------------------------
+			ADDQ.B #1,(SCRINTCT)			
+	
+			RTE   
+ 
 ; ----------------------------------------------------------
 SCRCLR 
 ; CLEAN THE WHOLE SCREEN
@@ -154,6 +178,8 @@ FILEINIT
         	RTS    
 
    
+
+
 
 
 
