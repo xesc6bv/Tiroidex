@@ -41,6 +41,39 @@ FILEDIRECTION6  DC.B 'IMG\air.bin',0   ; CH FILE DIRECTION
                 
 BUFFER6         DS.B 496               ; CH FILE SIZE
 				DS.W 0		
+				
+				
+FILEDIRECTION1R  DC.B 'IMG\walk1r.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER1R         DS.B 516                 ; CH FILE SIZE
+				DS.W 0
+				
+FILEDIRECTION2R  DC.B 'IMG\walk2r.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER2R         DS.B 512                ; CH FILE SIZE
+				DS.W 0
+				
+FILEDIRECTION3R  DC.B 'IMG\walk3r.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER3R         DS.B 488                ; CH FILE SIZE
+				DS.W 0	
+					
+					
+FILEDIRECTION5R  DC.B 'IMG\charger.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER5R        DS.B 472              ; CH FILE SIZE
+				DS.W 0
+
+					
+FILEDIRECTION6R  DC.B 'IMG\airr.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER6R         DS.B 496               ; CH FILE SIZE
+				DS.W 0		
 						
 				
 IMG1LENGTH		EQU 516

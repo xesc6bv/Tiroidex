@@ -30,7 +30,9 @@ CHMAP			DS.B 1					 ; 0 = NO CH | 1 = CH
 	
 ANIMTIMER   DS.W    1               ; FRAME COUNTER
 ANIMFRAME   DS.W    1               ; 0, 1 or 2	
+LASTMOVE	DS.W	1				;LAST MOVE RIGHT OR LEFT
 	
+
 
 
 
