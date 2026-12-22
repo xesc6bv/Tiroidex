@@ -27,12 +27,33 @@ FILEDIRECTION4  DC.B 'IMG\marco.bin',0   ; CH FILE DIRECTION
                 
 BUFFER4         DS.B 476               ; CH FILE SIZE
 				DS.W 0					
-				
+
+					
+FILEDIRECTION5  DC.B 'IMG\charge.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER5        DS.B 472              ; CH FILE SIZE
+				DS.W 0
+
+					
+FILEDIRECTION6  DC.B 'IMG\air.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER6         DS.B 496               ; CH FILE SIZE
+				DS.W 0		
+						
 				
 IMG1LENGTH		EQU 516
 IMG2LENGTH		EQU 512
 IMG3LENGTH		EQU 488
 IMG4LENGTH		EQU 476
+IMG5LENGTH		EQU 472
+IMG6LENGTH		EQU 496
+
+
+
+
+
 
 
 ; - GRID RELATED CONSTANTS --------------------------------   
