@@ -9,6 +9,31 @@ FILEDIRECTION1  DC.B 'IMG\walk1.bin',0   ; CH FILE DIRECTION
                 
 BUFFER1         DS.B 516                 ; CH FILE SIZE
 				DS.W 0
+				
+FILEDIRECTION2  DC.B 'IMG\walk2.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER2         DS.B 512                ; CH FILE SIZE
+				DS.W 0
+				
+FILEDIRECTION3  DC.B 'IMG\walk3.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER3         DS.B 488                ; CH FILE SIZE
+				DS.W 0	
+					
+FILEDIRECTION4  DC.B 'IMG\marco.bin',0   ; CH FILE DIRECTION
+                DS.W 0
+                
+BUFFER4         DS.B 476               ; CH FILE SIZE
+				DS.W 0					
+				
+				
+IMG1LENGTH		EQU 516
+IMG2LENGTH		EQU 512
+IMG3LENGTH		EQU 488
+IMG4LENGTH		EQU 476
+
 
 ; - GRID RELATED CONSTANTS --------------------------------   
 GRDWPOW     EQU    4             ; BASE 2 EXPONENT OF GRID WIDTH
@@ -73,6 +98,12 @@ MAXJUMP      EQU 24
 MAXJUMPSPEED EQU (-36)<<16		  ;	TESTING JUMPSPEED
 MINJUMPSPEED EQU (-12)<<16        ;	TESTING JUMPSPEED
 JUMPSPDX      EQU 6
+; - ANIMATION RELATED CONSTANTS ------------------------------
+
+
+ANIM_DELAY  EQU     6               ; Animation changes every 3 frames
+NUM_FRAMES  EQU     3               ; 3 sprites
+
 
 
 

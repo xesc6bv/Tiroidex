@@ -2,37 +2,28 @@
 ; FILE MANAGEMENT
 ; =========================================================
 
-FILE
-            MOVEM.L D0-D2/A1,-(A7)
-            JSR FILEOPENING
-            JSR FILEREADING1
-            JSR FILECLOSING
-            MOVEM.L (A7)+,D0-D2/A1
-            RTS
+FILE MACRO
+           MOVEM.L	D0-D2/A1,-(A7)
 
-FILEOPENING
-             
-             LEA    FILEDIRECTION1,A1
-             MOVE.B #51,D0
-             TRAP   #15
-             RTS
+			
+			LEA		\1,A1
+			MOVE.B	#51,D0
+			TRAP	#15
 
-FILEREADING1
+			
+			LEA		\2,A1
+			MOVE.L	#\3,D2
+			MOVE.B	#53,D0
+			TRAP	#15
 
-            LEA     BUFFER1,A1
-            MOVE.L  #516,D2
-            MOVE.B  #53,D0
-            TRAP    #15        
-            RTS
+			
+			MOVE.B	#56,D0
+			TRAP	#15
 
-
-FILECLOSING   
-
-           MOVE.B   #56,D0
-           TRAP     #15
-           RTS
-           
+			MOVEM.L	(A7)+,D0-D2/A1
+			ENDM           
          
+
 
 
 

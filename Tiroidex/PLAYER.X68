@@ -32,8 +32,7 @@ PLAYERGRAVITY
 	SWAP D1
 	
 	JSR CHECK
-	BEQ  .END 
-.END	MOVEM.L  (A7)+,D0/D1
+	MOVEM.L  (A7)+,D0/D1
 	RTS
 ; -----------------------------------------------------------------------------	
 PLAYERACC
@@ -65,6 +64,7 @@ PLAYERUPDT
 	MOVE.W (PLPOSX),(PLNEWX)
 	CMP #0,(ON_GROUND)
 	BEQ  .ON_GROUND
+	
 	MOVE.W (PLVELX),D5
 	ADD.W     D5,(PLNEWX)
 	CLR     D5
@@ -72,11 +72,6 @@ PLAYERUPDT
 .ON_GROUND	
 	MOVE.L (PLPOSY),(PLNEWY)
 	JSR     PLAYERGRAVITY           ;
-
-
-
-
-
             MOVE.L  (PLPOSY),D0             ; 
             ADD.L   (PLVELY),D0             ; 
             MOVE.L  D0,(PLNEWY)             ;
@@ -118,10 +113,13 @@ PLAYERUPDT
             MOVE.L  #11,(PLYCHARGEY)
 .NOINIT	
 	ADD.L	#1,(PLYCHARGEY)
+	MOVE.B 	#23,D0	//SLEEP 20MS
+	MOVE.L 	#2,D1 						
+	TRAP   	#15
 	BRA	.EVALUATE_X
 	
 .NOT_PRESSED
-	; Bit 6 = 0 -> Si estaba cargando, dispara el salto
+	
 	CMP.W	#1,(CHARGING)
 	BEQ.S	.JUMP
 	BRA	.EVALUATE_X
@@ -240,16 +238,86 @@ PLAYERPLOT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
-	MOVEM.L D6-D7,-(A7)	
+	MOVEM.L	D0-D7/A0,-(A7)	
 
+	TST.W	(ON_GROUND)
+	BNE	GROUND
+	TST.W	(CHARGING)
+	
+	BNE CHARGE
+	
+	BTST.B	#0,(KBDVAL)
+	BNE.S	.ADV_TIMER
+	BTST.B	#2,(KBDVAL)
+	BNE	.ADV_TIMER
+	BRA	.NO_WALK_ANIM
+	
+.NO_WALK_ANIM
+	CLR.W	(ANIMTIMER)
+	CLR.W	(ANIMFRAME)
+	BRA	.PICK_SPRITE	
+
+.ADV_TIMER
+	ADDQ.W	#1,(ANIMTIMER)
+	CMP.W	#ANIM_DELAY,(ANIMTIMER)
+	BLT	.PICK_SPRITE
+	CLR.W	(ANIMTIMER)
+
+	ADDQ.W	#1,(ANIMFRAME)
+	CMP.W	#NUM_FRAMES,(ANIMFRAME)
+	BLT	.PICK_SPRITE
+	CLR.W	(ANIMFRAME)
+
+.PICK_SPRITE
 	MOVE.L	(PLPOSY),D6
-	SWAP D6
+	SWAP	D6
 	MOVE.W	(PLPOSX),D7
-	JSR	SPRITEDRAWINGDEF
+
+	CMP.W	#0,(ANIMFRAME)
+	BEQ	DRAW_F0
+	CMP.W	#1,(ANIMFRAME)
+
+	BEQ	DRAW_F1
+	BRA	DRAW_F2
+
+GROUND
+	MOVE.L	(PLPOSY),D6
+	SWAP	D6
+	MOVE.W	(PLPOSX),D7
+	DRAW_SPRITE BUFFER4
+	CLR.W	(ANIMTIMER)
+	CLR.W	(ANIMFRAME)
+	BRA	DONE_PLOT
+
+
+CHARGE
+	MOVE.L	(PLPOSY),D6
+	SWAP	D6
+	MOVE.W	(PLPOSX),D7
+	DRAW_SPRITE BUFFER4
+	CLR.W	(ANIMTIMER)
+	CLR.W	(ANIMFRAME)
+	BRA	DONE_PLOT
+
+DRAW_F0
+	DRAW_SPRITE BUFFER1
+	BRA	DONE_PLOT
+
+
+
+
+DRAW_F1
 	
-	MOVEM.L (A7)+,D6-D7
+	DRAW_SPRITE BUFFER2
+	BRA	DONE_PLOT
+
+DRAW_F2
+	DRAW_SPRITE BUFFER3
+
+DONE_PLOT
+	MOVEM.L	(A7)+,D0-D7/A0
+	RTS	
 	
-	RTS
 	
 ; ---------------------------------------------------------		
 ; X, Y OFFSETS FOR EACH CORNER
@@ -260,6 +328,11 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
+
+
+
+
 
 
 

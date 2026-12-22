@@ -26,7 +26,12 @@ PILLDIRE		DS.B 1					 ; 0 = DW | 1 = UP
 
 CHMAP			DS.B 1					 ; 0 = NO CH | 1 = CH	
 				DS.W 0	
+				
 	
+ANIMTIMER   DS.W    1               ; FRAME COUNTER
+ANIMFRAME   DS.W    1               ; 0, 1 or 2	
+	
+
 
 
 

@@ -10,7 +10,10 @@ INIT
 ; MODIFIES - NONE
 ; -----------------------------------------------------------
 			JSR SCRINIT
-        	JSR FILEINIT
+    		FILE FILEDIRECTION1,BUFFER1,IMG1LENGTH
+			FILE FILEDIRECTION2,BUFFER2,IMG2LENGTH
+			FILE FILEDIRECTION3,BUFFER3,IMG3LENGTH
+			FILE FILEDIRECTION4,BUFFER4,IMG4LENGTH
         	JSR KBDINIT
         
        		MOVE.W SR,-(A7)  				; SAVE SR IN STACK
@@ -45,7 +48,7 @@ SCRINIT
             
             RTS
 ; ----------------------------------------------------------
-SCRUPDT ; (!trap o no?, falta para que esté igual que borre pantalla, ver como va)
+SCRUPDT ; (!trap o no?, falta para que estï¿½ igual que borre pantalla, ver como va)
 ; SWITCHES THE DOUBLE BUFFER
 ; INPUT    - NONE
 ; OUTPUT   - NONE
@@ -143,6 +146,9 @@ FILEINIT
         	RTS    
 
    
+
+
+
 
 
 
