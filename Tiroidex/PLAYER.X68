@@ -48,8 +48,7 @@ PLAYERACC
 ;            D7.B = KBDMSKDN -> BOTTOM COLLISION
 ; MODIFIES - D4,D7
 ; -----------------------------------------------------------------------------	
-
-	ADD.L   #GRAVITY,(PLVELY)       
+	 ADD.L   #GRAVITY,(PLVELY)       
             CMP.L   #MAXFALL,(PLVELY)       
             BLT     .NOMAX
             MOVE.L  #MAXFALL,(PLVELY)       
@@ -67,45 +66,51 @@ PLAYERUPDT
 ; ---------------------------------------------------------	
 	MOVE.W (PLPOSX),(PLLSTX)
 	MOVE.L (PLPOSY),(PLLSTY)
-	MOVEM.L D0-D2/D5/A0,-(A7)
+	MOVEM.L D0-D2/D5/D7/A0,-(A7)
 	MOVE.W (PLPOSX),(PLNEWX)
 	CMP #0,(ON_GROUND)
 	BEQ  .ON_GROUND
 	
 	MOVE.W (PLVELX),D5
-	ADD.W     D5,(PLNEWX)
+	ADD.W   D5,(PLNEWX)
 	CLR     D5
 	
 .ON_GROUND	
 	MOVE.L (PLPOSY),(PLNEWY)
-	JSR     PLAYERGRAVITY           ;
-            MOVE.L  (PLPOSY),D0             ; 
-            ADD.L   (PLVELY),D0             ; 
-            MOVE.L  D0,(PLNEWY)             ;
-            CMP.L   #416<<16,(PLNEWY)
-            BLT     .NOFLOOR
-            CLR.L   (PLVELY)
-            CLR.W (ON_GROUND)
+	JSR     PLAYERGRAVITY           
+           MOVE.L  (PLPOSY),D0              
+           ADD.L   (PLVELY),D0              
+           MOVE.L  D0,(PLNEWY) 
+
+; ESTO ES LO QUE TE HE DICHO Q GEMINI ME HA DICHO Q FUERA, YA ME DIRAS Q CONSIDERAS
+            
+            ;CMP.L   #416<<16,(PLNEWY)
+            ;BLT     .NOFLOOR
+            ;CLR.L   (PLVELY)
+            ;CLR.W (ON_GROUND)
+            
+; PENE PENE PENE PENE  PENE PENE  PENE PENE  PENE PENE  PENE PENE  PENE PENE  PENE
+  
 .NOFLOOR	JSR 	KBDUPDATES          ; READ INPUT DEVICES
 	BTST.B #0,(KBDVAL)
 	BEQ 	.GO_LEFT
 .GO_RIGHT
 ;	IF MOVING TO RIGHT
-            CMP.W #1,(CHARGING)
-            BEQ  .GO_UP
-             CMP.W #1,(ON_GROUND)
-            BEQ  .GO_UP
-	ADDQ 	#3,(PLNEWX)
+           CMP.W #1,(CHARGING)
+           BEQ  .GO_UP
+           CMP.W #1,(ON_GROUND)
+           BEQ  .GO_UP
+	ADDQ 	#PLWSPEED,(PLNEWX)
 	BRA 	.GO_UP
 .GO_LEFT
 ;	IF MOVING TO LEFT
 	BTST.B 	#2,(KBDVAL)
 	BEQ 	.GO_UP
 	CMP.W #1,(CHARGING)
-            BEQ  .GO_UP
-            CMP.W #1,(ON_GROUND)
-            BEQ  .GO_UP
-	SUBQ 	#3,(PLNEWX)
+           BEQ  .GO_UP
+           CMP.W #1,(ON_GROUND)
+           BEQ  .GO_UP
+	SUBQ 	#PLWSPEED,(PLNEWX)
 .GO_UP
 ;	IF MOVING UP
 	BTST.B 	#6,(KBDVAL)
@@ -116,8 +121,8 @@ PLAYERUPDT
 	BNE	.EVALUATE_X
 	MOVE.W  #1,(CHARGING)
 	CMP.L #11,(PLYCHARGEY)
-            BGE .NOINIT
-            MOVE.L  #11,(PLYCHARGEY)
+           BGE .NOINIT
+           MOVE.L  #11,(PLYCHARGEY)
 .NOINIT	
 	ADD.L	#1,(PLYCHARGEY)
 	MOVE.B 	#23,D0	;SLEEP 20MS
@@ -131,12 +136,12 @@ PLAYERUPDT
 	BEQ.S	.JUMP
 	BRA	.EVALUATE_X
 	
-.JUMP     CLR.W (PLVELX)
-          CMP.L    #MAXJUMP,(PLYCHARGEY) 
+.JUMP      CLR.W (PLVELX)
+           CMP.L    #MAXJUMP,(PLYCHARGEY) 
            BHI      .MAXJUMP 
            MOVE.L   (PLYCHARGEY),D5     
           
-            NEG.L   D5
+           NEG.L   D5
            ASL.L   #8,D5
            ASL.L   #8,D5
          
@@ -148,18 +153,21 @@ PLAYERUPDT
            BRA .EVALUATE_LR
 
 
-.MAXJUMP   CLR.W (PLVELX)
+.MAXJUMP   
+	CLR.W (PLVELX)
            MOVE.W  #0,(CHARGING)
           	MOVE.L  #MAXJUMPSPEED,(PLVELY)
           	MOVE.W #1,(ON_GROUND)
           	CLR.L (PLYCHARGEY)
           	
           	
-.EVALUATE_LR  BTST.B #0,(KBDVAL)
+.EVALUATE_LR
+	BTST.B #0,(KBDVAL)
           	BEQ 	.LEFT
           	MOVE.W #JUMPSPDX,(PLVELX)
           	
-.LEFT     BTST.B 	#2,(KBDVAL)
+.LEFT     
+	BTST.B 	#2,(KBDVAL)
            BEQ .EVALUATE_X
           	MOVE.W #-JUMPSPDX,(PLVELX)
           	
@@ -190,7 +198,8 @@ PLAYERUPDT
            NEG.W   (PLVELX)	
 	
 .EVALUATE_Y    
-            LEA 	CORNERS,A0 	; TAKE THE X, Y CORNERS OFFSETS
+           
+	LEA 	CORNERS,A0 	; TAKE THE X, Y CORNERS OFFSETS
 	MOVE.W #3,D2
 	
 .LOOP2
@@ -214,19 +223,21 @@ PLAYERUPDT
 	CLR.L	(PLVELY)
 	CLR.W	(ON_GROUND)
 	CLR.W (PLVELX)
-	
 
-
-.END	MOVEM.L (A7)+,D0-D2/D5/A0
+.END	MOVEM.L (A7)+,D0-D2/D5/D7/A0
 	RTS
 	
 ; ---------------------------------------------------------
 CHECK
 ; CHECK IF THE PLAYER CAN GO TO THE NEW POSITION
 ; INPUT    - D0 = POSX, D1 = POSY
-; OUTPUT   - FLAG Z
-; MODIFIES - D0, D1, A1
+; OUTPUT   - Z = 1 -> FREE | Z = 0 -> SOLID
+; MODIFIES - D0, D1, D7, A1
 ; ---------------------------------------------------------	
+	TST.W	D1                  
+	BMI	.FREE                ; POSY < -1 IMPOSSIBLE
+	CMP.W	#SCRHEIGH,D1
+	BGE	.FREE                ; POSY > SCREHEIGH IMPOSSIBLE
 	AND.L 	#$0000FFFF,D0        ; CLEAN THE HIGH WORD
 	DIVU.W 	#32,D0               ; POSX / BOX SIZE (32x32) (COLUMN)
 	AND.L 	#$0000FFFF,D1        ; CLEAN THE HIGH WORD
@@ -234,8 +245,35 @@ CHECK
 	MULU.W	#40,D1               ; ROW * 20 CELLS * 2 BYTES
 	ADD.W	D0,D0                ; COLUMN * 2 BYTES
 	ADD.W	D0,D1                ; ADD THE ROW ELEMENTS UNTIL REACH THE POS
-	LEA 	MAP3DATA,A1
-	TST.W 	(A1,D1.W)            ; IF >= 1, NOT POSSIBLE
+	
+	MOVE.B   (CUMAP),D7          ; OBTAIN THE CURRENT MAP
+	CMP.B    #1,D7
+	BNE	 .MAP2
+	
+; EVALUATE WICH COLLISIONS WILL BE CONSDIERED
+.MAP1
+           LEA	  MAP1DATA,A1            ; GRID POINTER
+           BRA	  .UPDT
+.MAP2
+           	CMP.B    #2,D7
+	BNE	 .MAP3 
+	LEA	  MAP2DATA,A1	   ; GRID POINTER
+	BRA	 .UPDT
+.MAP3
+           LEA	  MAP3DATA,A1	   ; GRID POINTER 3
+           CMP.B    #3,D7
+	BNE	 .MAP4 
+	LEA	  MAP3DATA,A1	   ; GRID POINTER
+	BRA	 .UPDT
+.MAP4
+           LEA	  MAP3DATA,A1	   ; GRID POINTER
+
+.UPDT
+	TST.W 	(A1,D1.W)          	   ; IF >= 1, NOT POSSIBLE
+	RTS	
+
+.FREE
+	MOVEQ	#0,D1
 	RTS
 
 ; ---------------------------------------------------------
@@ -246,7 +284,6 @@ PLAYERPLOT
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
 	MOVEM.L	D0-D7/A0,-(A7)	
-
 
 	MOVE.L #$00000000,D1
 	MOVE.B #80,D0
@@ -402,6 +439,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 

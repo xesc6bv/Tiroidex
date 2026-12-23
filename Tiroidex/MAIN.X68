@@ -33,7 +33,7 @@ START
 
 ; - INITIALIZATION -----------------------------------------
 
-	ORI.W	#$0700,SR                  ; 
+	ORI.W	#$0700,SR                  ; BLOCK INTERRUPTIONS
 	JSR     INIT
 	CLR.B 	(GAMESTATE)
 	
@@ -55,7 +55,7 @@ START
 	BTST.B 	#4,(KBDVAL)				    ; CHECK IF SPACEBAR IS PRESSED
 	BEQ 	.RUN_TITLE				    ; IF NOT, GO TO TITLE (T)
 	
-	; TRANSITION TO THE GAME (G)
+;	TRANSITION TO THE GAME (G)
 	MOVE.B  #1,(GAMESTATE)
 	MOVE.B  #92,D0                      ; ACTIVATE PEN DRAW MODE (G)
 	MOVE.B  #4,D1
@@ -69,8 +69,9 @@ START
 	BRA 	.SYNC
 	
 .UPDT_GAME
+;	GAME RELATED SUBROUTINES (WITHOUT PLOT)
 	JSR PLAYERUPDT
-	; GAME RELATED SUBROUTINES (WITHOUT PLOT)
+	JSR MAPUPDT
     
 ; - SYNC ---------------------------------------------------
 
@@ -93,7 +94,6 @@ START
 	BEQ 	.PLOT_DFLT					; IF THE MAP DOESN'T CHANGE
 .PLOT_FIRST								; DON'T PLOT IT
 	JSR 	MAPPLOT
-	MOVE.B  #0,(CHMAP)
 .PLOT_DFLT
 	JSR		PLAYERPLOT
 	JSR 	SCRUPDT
@@ -107,6 +107,7 @@ START
     INCLUDE "SYSVARS.X68"                ; SYSTEM VARIABLES
     
     END    START       
+
 
 
 

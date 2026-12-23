@@ -26,14 +26,16 @@ PILLDIRE		DS.B 1					 ; 0 = DW | 1 = UP
 
 ; - GAME RELATED VARIABLES ----------------------------------
 
-CHMAP			DS.B 1					 ; 0 = NO CH | 1 = CH	
-				DS.W 0	
+GAMESTATE		DS.B 1					 ; 0 = TITLESCR | 1 = GAME
+CHMAP			DS.B 1					 ; 0 = NO CH | 1 = CH
+CUMAP			DS.B 1					 ; CURRENT MAP:	 1 = MAP1 |
+				DS.W 0					 ; 2 = MAP2 | 3 = MAP3 | 4 = MAP4
 				
+ANIMTIMER   	DS.W    1               ; FRAME COUNTER
+ANIMFRAME   	DS.W    1               ; 0, 1 or 2	
+LASTMOVE		DS.W	1				; LAST MOVE RIGHT OR LEFT
 	
-ANIMTIMER   DS.W    1               ; FRAME COUNTER
-ANIMFRAME   DS.W    1               ; 0, 1 or 2	
-LASTMOVE	DS.W	1				;LAST MOVE RIGHT OR LEFT
-	
+
 
 
 
