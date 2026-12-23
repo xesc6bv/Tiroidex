@@ -119,6 +119,9 @@ LLITCO3		EQU $00B67700 ;	BLUE 1
 LLITCO4		EQU $008A3E02 ;	BLUE 2
 
 REJASCO0	EQU	$00424242 ;GREY
+
+BLOCK3C0	EQU	$00FCFAF5
+
 ; - DRAWING TITLE SCREEN RELATED CONSTANTS ----------------
 
 MHEADCOL 	EQU $00FFFFFF      ; MAIN HEADING COLOR
@@ -157,6 +160,7 @@ JUMPSPDX      EQU 6
 
 ANIM_DELAY  EQU     6               ; Animation changes every 3 frames
 NUM_FRAMES  EQU     3               ; 3 sprites
+
 
 
 

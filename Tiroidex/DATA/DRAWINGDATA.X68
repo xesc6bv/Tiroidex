@@ -136,6 +136,9 @@ DRAWLST1      	DC.L    1
 				DC.L 	.TOILET
 				DC.L 	.LAVABO
 				DC.L	.MIRROR
+				
+				DC.L	.BLOCK30
+				
 			
 ; ---------------------------------------------------------
 ; BLOCK 1 DATA
@@ -522,6 +525,48 @@ DRAWLST1      	DC.L    1
 		DC.L LLITCO3
 		DC.W 8,0,4,32,24
 		DC.W 0
+		
+		
+.BLOCK30
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,32,32
+					
+					DC.W 4
+					DC.L BLOCK3C0
+					DC.W 8,4,4,24,24
+				 	
+				 	
+				 	DC.W 4
+				 	DC.L LLITCO2
+				 	
+				 	DC.W 9,0,0,8,14
+				 	DC.W 9,0,8,8,22
+				 	DC.W 9,0,6,13,15
+				 	DC.W 9,0,21,8,32
+				
+					DC.W 9,14,0,25,7
+					DC.W 9,5,2,16,8
+					DC.W 9,14,16,24,24
+				 	DC.W 9,16,0,24,8
+					DC.W 9,7,23,16,29
+					DC.W 9,19,5,31,13
+
+				
+				 	DC.W 9,4,8,16,24
+				 	DC.W 9,16,0,24,8
+				 	DC.W 9,24,16,32,28
+				 	
+				 	DC.W 9,24,5,29,16
+				 	DC.W 9,18,14,29,26
+				 	DC.W 9,24,18,24,32
+				 	DC.W 9,16,25,28,32
+				 	
+				 	
+					DC.W 0
+
+
 
 *~Font name~Courier New~
 *~Font size~12~
