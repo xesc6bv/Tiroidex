@@ -33,7 +33,7 @@ MAPUPDT
 	SWAP	D0                  ; GET REAL Y POS
 	CMP.W  #0,D0
 	BLE	.CHUP               ; POSY <= 0 -> MAP UP
-	CMP.W	#SCRHEIGH,D0
+	CMP.L	#SCRHEIGH,D0
 	BGE	.CHDW               ; POSY >= SCRH -> MAP DW
 	BRA 	.END
 	
@@ -51,7 +51,7 @@ MAPUPDT
 	SWAP   D0                  ; RESTORE CORRECT FORMAT
 	MOVE.L D0,(PLPOSY)         ; SAVE NEW POSY
 	MOVE.L D0,(PLLSTY)         ; LASTPOS = NEWPOS (AVOID DELETE CH ERRORS)
-	MOVE.L (PLPOSX),(PLLSTX)
+	MOVE.W (PLPOSX),(PLLSTX)
 	MOVE.B	#1,(CHMAP)          ; THE MAP WILL CHANGE
 	JSR	SCRCLR              ; CLEAR THE SCREEN
 	
@@ -96,7 +96,7 @@ MAPPLOT
 	LEA	  MAP3DATA,A0	   ; GRID POINTER
 	BRA	 .LOOP
 .MAP4
-           LEA	  MAP3DATA,A0	   ; GRID POINTER
+           LEA	  MAP4DATA,A0	   ; GRID POINTER
             
 .LOOP      MOVE.W  (A0)+,D7                 ; GET VALOR OF GRID
    	BEQ     .CONT                    ; IF 0 DONT DRAW
@@ -125,6 +125,7 @@ MAPPLOT
 		
 		
 	
+
 
 
 

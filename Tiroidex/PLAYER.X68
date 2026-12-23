@@ -81,15 +81,7 @@ PLAYERUPDT
            MOVE.L  (PLPOSY),D0              
            ADD.L   (PLVELY),D0              
            MOVE.L  D0,(PLNEWY) 
-
-; ESTO ES LO QUE TE HE DICHO Q GEMINI ME HA DICHO Q FUERA, YA ME DIRAS Q CONSIDERAS
-            
-            ;CMP.L   #416<<16,(PLNEWY)
-            ;BLT     .NOFLOOR
-            ;CLR.L   (PLVELY)
-            ;CLR.W (ON_GROUND)
-            
-; PENE PENE PENE PENE  PENE PENE  PENE PENE  PENE PENE  PENE PENE  PENE PENE  PENE
+       
   
 .NOFLOOR	JSR 	KBDUPDATES          ; READ INPUT DEVICES
 	BTST.B #0,(KBDVAL)
@@ -219,11 +211,24 @@ PLAYERUPDT
            
 .HIT_Y
 	TST.L	(PLVELY)
-	BMI.S	.END			; Si sub�a (velocidad negativa), solo frena techo
+	BMI.S	.END
+		
+	MOVE.L	(PLNEWY),D1
+	SWAP	D1
+	ADD.W	#31,D1
+	AND.L	#$0000FFFF,D1
+	DIVU.W	#32,D1			
+	AND.L	#$0000FFFF,D1	
+	MULU.W	#32,D1			
+	SUB.W	#32,D1			
+	SWAP	D1
+	CLR.W	D1				
+	MOVE.L	D1,(PLPOSY)
+
 	CLR.L	(PLVELY)
 	CLR.W	(ON_GROUND)
-	CLR.W (PLVELX)
-
+	CLR.W	(PLVELX)	
+	
 .END	MOVEM.L (A7)+,D0-D2/D5/D7/A0
 	RTS
 	
@@ -266,7 +271,7 @@ CHECK
 	LEA	  MAP3DATA,A1	   ; GRID POINTER
 	BRA	 .UPDT
 .MAP4
-           LEA	  MAP3DATA,A1	   ; GRID POINTER
+           LEA	  MAP4DATA,A1	   ; GRID POINTER
 
 .UPDT
 	TST.W 	(A1,D1.W)          	   ; IF >= 1, NOT POSSIBLE
@@ -439,6 +444,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 

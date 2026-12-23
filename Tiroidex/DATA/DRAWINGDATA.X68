@@ -141,8 +141,25 @@ DRAWLST1      	DC.L    1
 				DC.L	.BLOCK31
 				DC.L	.BLOCK32
 				DC.L	.BLOCK33
+				DC.L	.BLOCK34
+				DC.L	.BLOCK35
 				
-			
+				DC.L	.BLOCK40
+				DC.L	.BLOCK41
+				DC.L	.BLOCK42
+				DC.L	.BLOCK43
+				
+				DC.L	.BLOCK50
+				DC.L	.BLOCK51
+				
+				DC.L	.BLOCK60
+				DC.L	.BLOCK61
+				
+				DC.L	.BLOCK70
+				DC.L	.BLOCK71
+				
+				DC.L	.BLOCK80
+				DC.L	.BLOCK81
 ; ---------------------------------------------------------
 ; BLOCK 1 DATA
 ; ---------------------------------------------------------
@@ -533,21 +550,21 @@ DRAWLST1      	DC.L    1
 .BLOCK30
 					DC.W 4
 					DC.L BLOCK2C1
-					
-				 	DC.W 8,0,0,32,32
+				
+				 	DC.W 8,0,0,31,31
 					
 					DC.W 4
 					DC.L BLOCK3C0
 					DC.W 8,4,4,24,24
-				 	DC.W 8,4,28,28,32
+				 	DC.W 8,4,28,28,31
 				 	
 				 	DC.W 4
-				 	DC.L LLITCO2
+				 	DC.L BLOCK3C1
 				 	
 				 	DC.W 9,0,0,8,14
 				 	DC.W 9,0,8,8,22
 				 	DC.W 9,0,6,13,15
-				 	DC.W 9,0,21,8,32
+				 	DC.W 9,0,21,8,31
 				
 					DC.W 9,14,0,25,7
 					DC.W 9,5,2,16,8
@@ -563,8 +580,9 @@ DRAWLST1      	DC.L    1
 				 	
 				 	DC.W 9,24,5,29,16
 				 	DC.W 9,18,14,29,26
-				 	DC.W 9,24,18,24,32
-				 	DC.W 8,28,2,32,32
+				 	DC.W 9,24,18,24,31
+				 	DC.W 9,16,22,24,28
+				 	DC.W 8,28,2,31,31
 				 	
 				 	
 					DC.W 0
@@ -572,21 +590,21 @@ DRAWLST1      	DC.L    1
 .BLOCK31
 					DC.W 4
 					DC.L BLOCK2C1
-					
-				 	DC.W 8,0,0,32,32
+				
+				 	DC.W 8,0,0,31,31
 					
 					DC.W 4
 					DC.L BLOCK3C0
 					DC.W 8,4,4,24,24
-				 	DC.W 8,4,28,28,32
+				 	DC.W 8,4,28,28,31
 				 	
 				 	DC.W 4
-				 	DC.L LLITCO2
+				 	DC.L BLOCK3C1
 				 	
 				 	DC.W 9,0,0,8,14
 				 	DC.W 9,0,8,8,22
 				 	DC.W 9,0,6,13,15
-				 	DC.W 9,0,21,8,32
+				 	DC.W 9,0,21,8,31
 				
 					DC.W 9,14,0,25,7
 					DC.W 9,5,2,16,8
@@ -599,11 +617,11 @@ DRAWLST1      	DC.L    1
 				 	DC.W 9,4,8,16,24
 				 	DC.W 9,16,0,24,8
 				 	DC.W 9,24,16,32,28
-				 	
+				 	DC.W 9,16,22,24,28
 				 	DC.W 9,24,5,29,16
 				 	DC.W 9,18,14,29,26
-				 	DC.W 9,24,18,24,32
-				 	DC.W 8,0,2,4,32
+				 	DC.W 9,24,18,24,31
+				 	DC.W 8,0,2,4,31
 				 	
 				 	
 					DC.W 0
@@ -612,15 +630,15 @@ DRAWLST1      	DC.L    1
 					DC.W 4
 					DC.L BLOCK2C1
 					
-				 	DC.W 8,0,0,32,32
+				 	DC.W 8,0,0,31,31
 					
 					DC.W 4
 					DC.L BLOCK3C0
 					DC.W 8,4,4,24,24
-				 	DC.W 8,4,28,28,32
+				 	DC.W 8,4,28,28,31
 				 	
 				 	DC.W 4
-				 	DC.L LLITCO2
+				 	DC.L BLOCK3C1
 				 	
 				 	DC.W 9,0,0,8,14
 				 	DC.W 9,0,8,8,22
@@ -641,10 +659,10 @@ DRAWLST1      	DC.L    1
 				 	
 				 	DC.W 9,24,5,29,16
 				 	DC.W 9,18,14,29,26
-				 	DC.W 9,24,18,24,32
-				 	DC.W 8,0,2,4,32
-				 	DC.W 8,28,2,32,32
-				 	
+				 	DC.W 9,24,18,24,31
+				 	DC.W 8,0,2,4,31
+				 	DC.W 8,28,2,31,31
+				 	DC.W 9,16,22,24,28
 				 	
 					DC.W 0
 
@@ -653,20 +671,20 @@ DRAWLST1      	DC.L    1
 					DC.W 4
 					DC.L BLOCK2C1
 					
-				 	DC.W 8,0,0,32,32
+				 	DC.W 8,0,0,31,31
 					
 					DC.W 4
 					DC.L BLOCK3C0
 					DC.W 8,4,4,24,24
-				 	DC.W 8,4,28,28,32
+				 	DC.W 8,4,28,28,31
 				 	
 				 	DC.W 4
-				 	DC.L LLITCO2
-				 	
+				 		DC.L BLOCK3C1
+				 	DC.W 9,16,22,24,28
 				 	DC.W 9,0,0,8,14
 				 	DC.W 9,0,8,8,22
 				 	DC.W 9,0,6,13,15
-				 	DC.W 9,0,21,8,32
+				 	DC.W 9,0,21,8,31
 				
 					DC.W 9,14,0,25,7
 					DC.W 9,5,2,16,8
@@ -682,13 +700,348 @@ DRAWLST1      	DC.L    1
 				 	
 				 	DC.W 9,24,5,29,16
 				 	DC.W 9,18,14,29,26
-				 	DC.W 9,24,18,24,32
+				 	DC.W 9,24,18,24,31
+				 
+				 	
+					DC.W 0
+
+.BLOCK34
+
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,31,31
+					DC.W 4
+					DC.L BLOCK3C1
+					DC.W 8,4,4,24,24
+				 	DC.W 8,4,28,28,31
+				 	
+				 	DC.W 4
+				 	DC.L BLOCK3C1
+				 	DC.W 9,16,22,24,28
+				 	DC.W 9,0,0,8,14
+				 	DC.W 9,0,8,8,22
+				 	DC.W 9,0,6,13,15
+				 	DC.W 9,0,21,8,31
+				
+					DC.W 9,14,0,25,7
+					DC.W 9,5,2,16,8
+					DC.W 9,14,16,24,24
+				 	DC.W 9,16,0,24,8
+					DC.W 9,7,23,16,29
+					DC.W 9,19,5,31,13
+
+				
+				 	DC.W 9,4,8,16,24
+				 	DC.W 9,16,0,24,8
+				 	DC.W 9,24,16,31,28
+				 	
+				 	DC.W 9,24,5,29,16
+				 	DC.W 9,18,14,29,26
+				 	DC.W 9,24,18,24,31
+				 	DC.W 8,0,0,31,4
+				 	DC.W 8,0,28,31,31
+				 
+				 	
+					DC.W 0
+
+.BLOCK35
+
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,31,31
+					
+					DC.W 4
+					DC.L BLOCK3C1
+					DC.W 8,4,4,24,24
+				 	DC.W 8,4,28,28,31
+				 	
+				 	DC.W 4
+				 	DC.L BLOCK3C1
+				 	DC.W 9,16,22,24,28
+				 	DC.W 9,0,0,8,14
+				 	DC.W 9,0,8,8,22
+				 	DC.W 9,0,6,13,15
+				 	DC.W 9,0,21,8,31
+				
+					DC.W 9,14,0,25,7
+					DC.W 9,5,2,16,8
+					DC.W 9,14,16,24,24
+				 	DC.W 9,16,0,24,8
+					DC.W 9,7,23,16,29
+					DC.W 9,19,5,31,13
+
+				
+				 	DC.W 9,4,8,16,24
+				 	DC.W 9,16,0,24,8
+				 	DC.W 9,24,16,31,28
+				 	
+				 	DC.W 9,24,5,29,16
+				 	DC.W 9,18,14,29,26
+				 	DC.W 9,24,18,24,31
+				 	DC.W 8,0,0,31,4
+				 	DC.W 8,28,0,31,31
 				 
 				 	
 					DC.W 0
 
 
 
+.BLOCK40
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,31,31
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,0,0,31,31
+					
+					DC.W 4
+					DC.L REJASCO0
+					DC.W 8,16,12,20,16
+					DC.W 8,8,4,12,16
+					DC.W 8,16,20,24,32
+					DC.W 8,28,2,32,7
+					DC.W 0
+
+					
+.BLOCK41
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,31,31
+					
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,0,0,31,31
+
+					
+					DC.W 4
+					DC.L REJASCO0
+					DC.W 8,16,0,31,31
+					DC.W 8,8,4,12,16
+					DC.W 8,2,6,12,9
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,27,5,29,10
+					DC.W 8,19,14,23,19
+					DC.W 8,24,21,27,27
+
+					
+
+					DC.W 0
+					
+					
+					
+					
+.BLOCK42
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,31,31
+					
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,0,0,31,31
+
+					
+					DC.W 4
+					DC.L REJASCO0
+					DC.W 8,0,16,31,31
+					DC.W 8,0,12,2,17
+					DC.W 8,0,5,8,7
+					DC.W 8,28,2,32,5
+					DC.W 8,20,10,27,13
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,16,5,19,10
+					DC.W 8,18,20,24,29
+					DC.W 8,8,23,12,28
+					DC.W 8,19,21,7,24
+
+					DC.W 0					
+					
+					
+					
+.BLOCK43
+					DC.W 4
+					DC.L BLOCK2C1
+					
+				 	DC.W 8,0,0,31,31
+					
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,0,0,31,31
+					
+					
+					DC.W 4
+					DC.L REJASCO0
+					DC.W 8,16,0,31,31
+					DC.W 8,0,16,31,31
+					DC.W 8,0,2,2,10
+					DC.W 8,0,5,8,7
+					
+					DC.W 4
+					DC.L BLOCK4C0
+					DC.W 8,25,24,26,31
+					DC.W 8,18,20,22,25
+				
+
+					DC.W 0
+
+
+.BLOCK50
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK5C0
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK5C1
+		DC.W 8,0,0,4,31
+		DC.W 8,4,13,7,14
+		DC.W 8,27,13,29,28
+		DC.W 8,14,16,20,22
+		DC.W 8,4,22,8,28
+		DC.W 8,0,28,31,31
+		
+		DC.W 8,0,5,31,7
+		
+		DC.W 0
+
+.BLOCK51
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK5C0
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK5C1
+		DC.W 8,2,24,5,26
+		DC.W 8,4,12,7,14
+		DC.W 8,10,20,20,28
+		DC.W 8,26,15,30,19
+
+		DC.W 0
+
+.BLOCK60
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L LLITCO3
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L LLITCO4
+		DC.W 8,0,4,31,16
+		DC.W 8,5,14,12,22
+		DC.W 8,14,22,31,24
+
+		DC.W 0
+
+.BLOCK61
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L LLITCO3
+		DC.W 8,0,0,31,31
+		DC.W 4
+		DC.L LLITCO4
+		DC.W 8,12,13,16,22
+		DC.W 8,25,21,31,28
+		DC.W 0
+
+.BLOCK70
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK7C0
+		DC.W 8,0,0,31,31
+		DC.W 0
+		
+.BLOCK71	
+
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK8C0
+		DC.W 8,0,0,31,31
+		DC.W 0
+	
+.BLOCK80
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK8C0
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK8C1
+		DC.W 8,2,24,5,26
+		DC.W 8,4,12,7,14
+		DC.W 8,10,20,20,28
+		DC.W 8,26,15,30,19
+
+		DC.W 0
+
+		
+.BLOCK81	
+
+	
+		DC.W 4
+		DC.L BLOCK2C1
+					
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK8C0
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK8C1
+		DC.W 8,0,0,4,31
+		DC.W 8,4,13,7,14
+		DC.W 8,27,13,29,28
+		DC.W 8,14,16,20,22
+		DC.W 8,4,22,8,28
+		DC.W 8,0,28,31,31
+		
+		DC.W 8,0,5,31,7
+		
+		DC.W 0
+
+	
+	
 
 
 *~Font name~Courier New~
