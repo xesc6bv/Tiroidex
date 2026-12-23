@@ -11,7 +11,7 @@
 	INCLUDE "SYSCONSTS.X68"				; SYSTEM CONSTANTS
     INCLUDE "CONSTANTS.X68"             ; GENERAL CONSTANTS
     
-; - DATA INCLUDES ------------------------------------------   
+; - DATA INCLUDES -------------------------------------------  
 
     INCLUDE "DATA/DRAWINGDATA.X68"		; DATA ABOUT DRAW
     INCLUDE "DATA/TEXTDATA.X68"			; DATA ABOUT TXT
@@ -107,6 +107,7 @@ START
     INCLUDE "SYSVARS.X68"                ; SYSTEM VARIABLES
     
     END    START       
+
 
 
 

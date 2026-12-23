@@ -28,24 +28,49 @@ MAPUPDT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
-	MOVE.L	  D0,-(A7)          ; STORE REGISTERS
-	MOVE.L	(PLPOSY),D0
-	SWAP	D0                  ; GET REAL Y POS
-	CMP.W  #0,D0
-	BLE	.CHUP               ; POSY <= 0 -> MAP UP
+	MOVE.L	 D0,-(A7)           ; STORE REGISTERS
+	MOVE.L	 (PLPOSY),D0
+	SWAP	 D0                 ; GET REAL Y POS
+	CMP.W   #0,D0
+	BLT	.CHUP               ; POSY < 0 -> MAP UP
 	CMP.L	#SCRHEIGH,D0
 	BGE	.CHDW               ; POSY >= SCRH -> MAP DW
 	BRA 	.END
 	
 .CHDW
-	SUB.W	#SCRHEIGH,D0        ; UPDATE POSY
-	SUB.B	#1,(CUMAP)          ; UPDATE CURRENT MAP
+	CLR.W	D0                  ; UPDATE POSY
+	SUBQ.B	#1,(CUMAP)          ; UPDATE CURRENT MAP
 	BRA	.UPDT
 	
 .CHUP
-	ADD.W  #SCRHEIGH,D0         ; UPDATE POSY
-	ADD.B	#1,(CUMAP)          ; UPDATE CURRENT MAP
-	BRA    .UPDT
+	MOVEM.L	D1-D3/D7/A0/A1,-(A7) ; STORE REGISTERS 
+	MOVE.W	D0,D3
+	ADD.W  #SCRHEIGH,D3         ; UPDATE POSY
+	ADDQ.B	#1,(CUMAP)          ; UPDATE CURRENT MAP
+	
+	LEA	CORNERS,A0          ; TAKE OFFSETS DIRECTION
+	MOVE.W #3,D2
+	
+.CHUP_LOOP
+	MOVE.W (PLPOSX),D0           ; TAKE ACTUAL POSX	
+	ADD.W	(A0)+,D0             ; ADD CORNERS OFFSET IN CORRECT REGISTER
+	MOVE.W	D3,D1
+	ADD.W	(A0)+,D1             ; ADD CORNERS OFFSET IN CORRECT REGISTER
+	JSR 	CHECK                ; CHECK THE CORNERS IN THE NEW MAP
+	BNE	.CHUP_HIT            ; THE CHARACTER CAN'T GO
+	DBRA	D2,.CHUP_LOOP
+	
+	CLR.L	D0                   ; THE CHARACTER CAN GO
+	MOVE.W	D3,D0                ; STORE POS IN THE CORRECT REGISTER
+	MOVEM.L	(A7)+,D1-D3/D7/A0/A1
+	BRA    .UPDT                 ; UPDATE POS
+	
+.CHUP_HIT
+	SUBQ.B 	#1,(CUMAP)
+	CLR.L	(PLPOSY)
+	CLR.L	(PLVELY)
+	MOVEM.L	(A7)+,D1-D3/D7/A0/A1
+	BRA .END
 	
 .UPDT
 	SWAP   D0                  ; RESTORE CORRECT FORMAT
@@ -90,7 +115,6 @@ MAPPLOT
 	LEA	  MAP2DATA,A0	   ; GRID POINTER
 	BRA	 .LOOP
 .MAP3
-           LEA	  MAP3DATA,A0	   ; GRID POINTER 3
            CMP.B    #3,D7
 	BNE	 .MAP4 
 	LEA	  MAP3DATA,A0	   ; GRID POINTER
@@ -125,6 +149,8 @@ MAPPLOT
 		
 		
 	
+
+
 
 
 

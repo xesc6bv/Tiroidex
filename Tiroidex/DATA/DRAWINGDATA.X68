@@ -555,6 +555,7 @@ DRAWLST1      	DC.L    1
 					
 					DC.W 4
 					DC.L BLOCK3C0
+
 					DC.W 8,4,4,24,24
 				 	DC.W 8,4,28,28,31
 				 	
@@ -1042,6 +1043,7 @@ DRAWLST1      	DC.L    1
 
 	
 	
+
 
 
 *~Font name~Courier New~

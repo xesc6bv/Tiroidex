@@ -117,9 +117,6 @@ PLAYERUPDT
            MOVE.L  #11,(PLYCHARGEY)
 .NOINIT	
 	ADD.L	#1,(PLYCHARGEY)
-	MOVE.B 	#23,D0	;SLEEP 20MS
-	MOVE.L 	#2,D1 						
-	TRAP   	#15
 	BRA	.EVALUATE_X
 	
 .NOT_PRESSED
@@ -265,7 +262,6 @@ CHECK
 	LEA	  MAP2DATA,A1	   ; GRID POINTER
 	BRA	 .UPDT
 .MAP3
-           LEA	  MAP3DATA,A1	   ; GRID POINTER 3
            CMP.B    #3,D7
 	BNE	 .MAP4 
 	LEA	  MAP3DATA,A1	   ; GRID POINTER
@@ -444,6 +440,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 
