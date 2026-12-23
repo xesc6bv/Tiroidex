@@ -234,7 +234,7 @@ CHECK
 	MULU.W	#40,D1               ; ROW * 20 CELLS * 2 BYTES
 	ADD.W	D0,D0                ; COLUMN * 2 BYTES
 	ADD.W	D0,D1                ; ADD THE ROW ELEMENTS UNTIL REACH THE POS
-	LEA 	MAP2DATA,A1
+	LEA 	MAP3DATA,A1
 	TST.W 	(A1,D1.W)            ; IF >= 1, NOT POSSIBLE
 	RTS
 
@@ -402,6 +402,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 
