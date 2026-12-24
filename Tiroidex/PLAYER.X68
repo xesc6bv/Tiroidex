@@ -66,7 +66,7 @@ PLAYERUPDT
 ; ---------------------------------------------------------	
 	MOVE.W (PLPOSX),(PLLSTX)
 	MOVE.L (PLPOSY),(PLLSTY)
-	MOVEM.L D0-D2/D5/D7/A0,-(A7)
+	MOVEM.L D0-D2/D5-D7/A0,-(A7)
 	MOVE.W (PLPOSX),(PLNEWX)
 	CMP #0,(ON_GROUND)
 	BEQ  .ON_GROUND
@@ -92,6 +92,8 @@ PLAYERUPDT
            BEQ  .GO_UP
            CMP.W #1,(ON_GROUND)
            BEQ  .GO_UP
+           MOVE.B	#SNDWALK,D6
+	TRAP	#SNDPLTN
 	ADDQ 	#PLWSPEED,(PLNEWX)
 	BRA 	.GO_UP
 .GO_LEFT
@@ -103,6 +105,11 @@ PLAYERUPDT
            CMP.W #1,(ON_GROUND)
            BEQ  .GO_UP
 	SUBQ 	#PLWSPEED,(PLNEWX)
+	MOVE.B	#SNDWALK,D6
+	TRAP	#SNDPLTN
+	
+
+	
 .GO_UP
 ;	IF MOVING UP
 	BTST.B 	#6,(KBDVAL)
@@ -125,7 +132,10 @@ PLAYERUPDT
 	BEQ.S	.JUMP
 	BRA	.EVALUATE_X
 	
-.JUMP      CLR.W (PLVELX)
+.JUMP     	
+	MOVE.B	#SNDJUMP,D6
+	TRAP	#SNDPLTN
+	CLR.W (PLVELX)
            CMP.L    #MAXJUMP,(PLYCHARGEY) 
            BHI      .MAXJUMP 
            MOVE.L   (PLYCHARGEY),D5     
@@ -184,6 +194,8 @@ PLAYERUPDT
 	BRA  .EVALUATE_Y
 	
 .STOP_X
+	MOVE.B	#SNDWALL,D6
+	TRAP	#SNDPLTN
            NEG.W   (PLVELX)	
 	
 .EVALUATE_Y    
@@ -226,7 +238,7 @@ PLAYERUPDT
 	CLR.W	(ON_GROUND)
 	CLR.W	(PLVELX)	
 	
-.END	MOVEM.L (A7)+,D0-D2/D5/D7/A0
+.END	MOVEM.L (A7)+,D0-D2/D5-D7/A0
 	RTS
 	
 ; ---------------------------------------------------------
@@ -440,6 +452,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 

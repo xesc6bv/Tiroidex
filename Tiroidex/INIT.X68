@@ -10,6 +10,7 @@ INIT
 ; MODIFIES - NONE
 ; -----------------------------------------------------------
 			MOVE.L #SCRTIM,($64)
+			MOVE.L #SNDPLAY,($80 + SNDPLTN*4)
 
     		FILE FILEDIRECTION1,BUFFER1,IMG1LENGTH
 			FILE FILEDIRECTION2,BUFFER2,IMG2LENGTH
@@ -26,11 +27,53 @@ INIT
         	
 			JSR KBDINIT
         	JSR SCRINIT
+        	JSR	SNDINIT
         
        		MOVE.W SR,-(A7)  				; SAVE SR IN STACK
       	 	ANDI.W #$D8FF,(A7)              ; SET USER MODE AND ENABLE INTERRUMPTIONS 
       	 	
      	  	RTE
+; ----------------------------------------------------------     	  	
+SNDINIT     	  	
+; SOUND INIT
+; INPUT    - NONE
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; ----------------------------------------------------------- 
+			MOVEM.L	D0-D1/A0-A1,-(A7)
+			CLR.B D1
+			LEA	.SNDLIST,A0
+.LOOPSND	MOVE.L	(A0)+,D0
+			BEQ	.DONE
+		
+			MOVE.L	D0,A1
+			MOVE.B #71,D0
+			TRAP #15
+			ADDQ.B	#1,D1
+		
+		BRA	.LOOPSND
+		
+.DONE 	MOVEM.L	(A7)+,D0-D1/A0-A1
+		RTS
+.SNDWALL	DC.B	'SND/WALL.wav',0
+.SNDJUMP	DC.B	'SND/JUMP.wav',0
+.SNDWALK	DC.B	'SND/walk.wav',0			
+.SNDLIST	DC.L	.SNDWALL,.SNDJUMP,.SNDWALK,0		
+; ----------------------------------------------------------  
+SNDPLAY
+
+; SOUND PLAYER
+; INPUT    - D6	SOUNDID
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; ----------------------------------------------------------- 
+		MOVEM.L	D0-D1,-(A7)
+		MOVE.B	#72,D0
+		MOVE.B	D6,D1
+		TRAP #15
+		MOVEM.L	(A7)+,D0-D1
+
+   	  	RTE
    
 ; ----------------------------------------------------------
 SCRINIT
@@ -178,6 +221,7 @@ FILEINIT
         	RTS    
 
    
+
 
 
 

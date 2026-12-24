@@ -16,10 +16,15 @@ KBDA	EQU	'A'
 KBDD	EQU	'D'
 KBDENTER	EQU	$0D
 
+; - TRAP NUMBERS ----------------------------------------------
 
+SNDPLTN EQU 0 ;SOUND TRAP NUMBER
 
+; - SOUND IDENTIFIER  ----------------------------------------------
 
-
+SNDWALL	EQU	0
+SNDJUMP	EQU	1
+SNDWALK	EQU	2
 
 
 
