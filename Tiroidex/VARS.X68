@@ -34,7 +34,16 @@ CUMAP			DS.B 1					 ; CURRENT MAP:	 1 = MAP1 |
 ANIMTIMER   	DS.W    1               ; FRAME COUNTER
 ANIMFRAME   	DS.W    1               ; 0, 1 or 2	
 LASTMOVE		DS.W	1				; LAST MOVE RIGHT OR LEFT
+
+PILL1EATEN		DS.W   1
+				DS.W 0				;PILL FROM LEVEL 1
+PILL2EATEN		DS.W   1
+				DS.W 0				;PILL FROM LEVEL 2
+PILL3EATEN		DS.W   1
+				DS.W 0				;PILL FROM LEVEL 3
 	
+
+
 
 
 

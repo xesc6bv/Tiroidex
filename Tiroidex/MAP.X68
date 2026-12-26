@@ -18,7 +18,9 @@ MAPINIT
 .LOOP       CLR.B   (A0)+                   ; CLEAR CELL AND GO TO THE NEXT ONE
             DBRA.W  D0,.LOOP                ; LOOP FOR ALL CELLS
             MOVEM.L (A7)+,D0/A0             ; RESTORE REGISTERS
-            
+            CLR.W (PILL1EATEN)
+	 CLR.W (PILL2EATEN)
+	 CLR.W (PILL3EATEN)
             RTS	
 
 ; ---------------------------------------------------------
@@ -91,7 +93,7 @@ MAPPLOT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
- 	MOVEM.L	  D0-D6/A0,-(A7)          ; STORE REGISTERS
+ 	MOVEM.L	  D0-D7/A0/A2,-(A7)          ; STORE REGISTERS
  	MOVE.B	  #0,(CHMAP)
 	MOVE.W	  #GRDWIDTH*GRDHEIGH-1,D0 ; GRID ITERATOR
 	MOVE.W	  #GRDWIDTH,D1	    ; MAX WIDTH
@@ -143,12 +145,63 @@ MAPPLOT
 	CMP.W	D2,D4
 	BNE	.LOOP
 	
-	MOVEM.L (A7)+,D0-D6/A0 
+	;DRAWS SPRITE FROM LEVEL 1 (CHARACTER CLOSED IN A CELL)
+	CMP.B	#1,(CUMAP)
+	BNE	.SKIP_SPRITE 
+	
+	MOVEM.L	D6/D7,-(A7)
+	MOVE.L	#47,D6			
+	MOVE.L	#150,D7
+	JSR	DRAW_SPRITE_2
+	MOVEM.L	(A7)+,D6/D7
+
+.SKIP_SPRITE
+	;DRAWS PILL FROM LEVEL 1 
+	CMP.B	#1,(CUMAP)
+	BNE	.PILL2
+	CMP.W	#1,(PILL1EATEN)
+	BEQ	.END
+
+	LEA	PILL,A2 
+	MOVE.L	#224,D5			
+	MOVE.L	#64,D6
+	JSR	DRAWSR
+	BRA	.END
+
+
+.PILL2	CMP.B	#2,(CUMAP)
+	BNE	.PILL3
+	CMP.W	#1,(PILL2EATEN)
+	BEQ	.END
+	
+	LEA	PILL,A2 
+	MOVE.L	#32,D5			
+	MOVE.L	#0,D6
+	JSR	DRAWSR
+	BRA	.END
+	
+.PILL3	CMP.B	#3,(CUMAP)
+	BNE	.END
+	CMP.W	#1,(PILL3EATEN)
+	BEQ	.END
+	
+	LEA	PILL,A2 
+	MOVE.L	#32,D5			
+	MOVE.L	#96,D6
+	JSR	DRAWSR
+
+
+.END	MOVEM.L (A7)+,D0-D7/A0/A2
 	RTS
+	
+	
+	
+	
 
 		
 		
 	
+
 
 
 

@@ -160,6 +160,10 @@ DRAWLST1      	DC.L    1
 				
 				DC.L	.BLOCK80
 				DC.L	.BLOCK81
+				
+				DC.L	.BLOCK90
+				
+
 ; ---------------------------------------------------------
 ; BLOCK 1 DATA
 ; ---------------------------------------------------------
@@ -748,10 +752,6 @@ DRAWLST1      	DC.L    1
 
 .BLOCK35
 
-					DC.W 4
-					DC.L BLOCK2C1
-					
-				 	DC.W 8,0,0,31,31
 					
 					DC.W 4
 					DC.L BLOCK3C1
@@ -790,10 +790,7 @@ DRAWLST1      	DC.L    1
 
 
 .BLOCK40
-					DC.W 4
-					DC.L BLOCK2C1
 					
-				 	DC.W 8,0,0,31,31
 					
 					DC.W 4
 					DC.L BLOCK4C0
@@ -809,10 +806,7 @@ DRAWLST1      	DC.L    1
 
 					
 .BLOCK41
-					DC.W 4
-					DC.L BLOCK2C1
 					
-				 	DC.W 8,0,0,31,31
 					
 					
 					DC.W 4
@@ -840,10 +834,7 @@ DRAWLST1      	DC.L    1
 					
 					
 .BLOCK42
-					DC.W 4
-					DC.L BLOCK2C1
-					
-				 	DC.W 8,0,0,31,31
+
 					
 					
 					DC.W 4
@@ -871,10 +862,7 @@ DRAWLST1      	DC.L    1
 					
 					
 .BLOCK43
-					DC.W 4
-					DC.L BLOCK2C1
 					
-				 	DC.W 8,0,0,31,31
 					
 					
 					DC.W 4
@@ -899,10 +887,7 @@ DRAWLST1      	DC.L    1
 
 
 .BLOCK50
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+		
 		
 		DC.W 4
 		DC.L BLOCK5C0
@@ -922,10 +907,7 @@ DRAWLST1      	DC.L    1
 		DC.W 0
 
 .BLOCK51
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+		
 		
 		DC.W 4
 		DC.L BLOCK5C0
@@ -941,10 +923,7 @@ DRAWLST1      	DC.L    1
 		DC.W 0
 
 .BLOCK60
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+		
 		
 		DC.W 4
 		DC.L LLITCO3
@@ -959,10 +938,7 @@ DRAWLST1      	DC.L    1
 		DC.W 0
 
 .BLOCK61
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+		
 		
 		DC.W 4
 		DC.L LLITCO3
@@ -974,33 +950,30 @@ DRAWLST1      	DC.L    1
 		DC.W 0
 
 .BLOCK70
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+		
 		
 		DC.W 4
-		DC.L BLOCK7C0
+		DC.L BLOCK7C1
 		DC.W 8,0,0,31,31
 		DC.W 0
 		
 .BLOCK71	
 
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+		
 		
 		DC.W 4
 		DC.L BLOCK8C0
 		DC.W 8,0,0,31,31
+		DC.W 4
+		DC.L BLOCK5C0
+		DC.W 8,0,0,4,4
+		DC.W 8,8,8,12,12
+		DC.W 8,18,18,22,22
+		DC.W 8,28,28,32,32
 		DC.W 0
 	
 .BLOCK80
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+	
 		
 		DC.W 4
 		DC.L BLOCK8C0
@@ -1019,10 +992,7 @@ DRAWLST1      	DC.L    1
 .BLOCK81	
 
 	
-		DC.W 4
-		DC.L BLOCK2C1
-					
-		DC.W 8,0,0,31,31
+
 		
 		DC.W 4
 		DC.L BLOCK8C0
@@ -1041,10 +1011,40 @@ DRAWLST1      	DC.L    1
 		
 		DC.W 0
 
+.BLOCK90	
 	
 	
+		DC.W 4
+		DC.L BLOCK5C0
+		DC.W 8,0,0,31,31
+		
+		DC.W 4
+		DC.L BLOCK8C0
+		DC.W 8,0,2,31,5
+		DC.W 8,0,10,31,13	
+		DC.W 8,0,23,31,26
+
+		DC.W 0
 
 
+		
+; ---------------------------------------------------------
+; LIST OF ALL PILLS FIRST LEVEL
+; ---------------------------------------------------------
+
+		
+	DC.L	PILL
+	DC.W	0
+	
+PILL	
+		DC.W 4
+		DC.L LLITCO2
+		DC.W 9,8,8,24,24
+		DC.W 4
+		DC.L BLOCK2C0
+		DC.W 8,8,16,24,16
+		DC.W 0
+		
 
 *~Font name~Courier New~
 *~Font size~12~
