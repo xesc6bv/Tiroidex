@@ -4,11 +4,13 @@
 ; ----------------------------------------------------------
 DRAW_SPRITE MACRO
 
-; (Description)
+; DRAWS A .BIN SPRITE CODIFIED WITH RLELIB (ANTONI BURGERA'S VERSION)
+; EACH SPRITE IS DRAWN 2 TIMES LARGER (16 x 16 --> 32 x 32)
+;
 ; INPUT    - D6 GETS X WHERE SPRITE WILL BE DRAWN
 ;          - D7 GETS Y WHERE SPRITE WILL BE DRAWN
-; OUTPUT   - 
-; MODIFIES - 
+; OUTPUT   - NONE
+; MODIFIES - NONE
 ; ----------------------------------------------------------
 			MOVEM.L	D6/D7/A0,-(A7)
 			LEA \1,A0
@@ -98,9 +100,10 @@ DRAW_SPRITE_2
 ; SAME AS ABOVE MACRO BUT DRAWS SPRITES 3 TIMES LARGER INSTEAD
 ; OF ONLY TWO TIMES LARGE
 ;
-; INPUT    -
-; OUTPUT   - 
-; MODIFIES - 
+; INPUT    - D6 GETS X WHERE SPRITE WILL BE DRAWN
+;          - D7 GETS Y WHERE SPRITE WILL BE DRAWN
+; OUTPUT   - NONE
+; MODIFIES - NONE
 ; ----------------------------------------------------------
 
 
@@ -191,6 +194,7 @@ DRAW_SPRITE_2
 .FINAL2	
 		MOVEM.L (A7)+,D6/D7/A0
 		RTS
+
 
 
 
