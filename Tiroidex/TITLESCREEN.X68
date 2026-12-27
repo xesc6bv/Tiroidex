@@ -57,7 +57,8 @@ TITLESCRUPDT
 ; ---------------------------------------------------------		
 	JSR PILLPLOT              ; DELETE LAST PILL HIDDEN BUFFER
 	JSR PILLUPDT              ; UPDATE PILL POS
-	JSR PILLPLOT              ; DRAW THE NEW PILL HIDDEN BUFFER	
+	JSR PILLPLOT              ; DRAW THE NEW PILL HIDDEN BUFFER
+	
 	
 	RTS
 	
@@ -75,6 +76,7 @@ TITLESCRPLOT
 	
 		
 	
+
 
 
 
