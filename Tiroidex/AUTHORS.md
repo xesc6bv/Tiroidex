@@ -14,9 +14,9 @@ TIROIDEX
 ### Francesc Bruquetas Vera
 
 * Tasca 1: Dibuixat de Sprites i acces a fitxers (FILE.X68K,SPRITE.X68K).
-* Tasca 2: Disseny de objectes i nivells (TOTS FETS A MA) (DRAW.X68K,DRAWINGDATA.X68K,GRIDDATA.X68K).
-* Tasca 3: bots i gravetat (Dins PLAYER.X68K les subrutines PLAYERGRAVITY PLAYERACC PART DE PLAYERUPDATE).
-* Tasca 4: Canvis de animació dels personatges (Dins PLAYER.X68K PART DE PLAYER PLOT).
+* Tasca 2: Disseny d'objectes i nivells (TOTS FETS A MA) (DRAW.X68K,DRAWINGDATA.X68K,GRIDDATA.X68K).
+* Tasca 3: bots i gravetat (Dins PLAYER.X68K les subrutines PLAYERGRAVITY PLAYERACC i part de PLAYERUPDATE).
+* Tasca 4: Canvis d'animació dels personatges (Dins PLAYER.X68K PART DE PLAYER PLOT).
 * Tasca 5: Creació del sistema de pildores (Dins MAP.X68K MAPPLOT).
 * Tasca 6: Implementació de so (Dins INIT.X68K).
 
@@ -26,9 +26,9 @@ TIROIDEX
 * Tasca 2: Pantalla de inici (TITLESCREEN.X68K).
 * Tasca 3: Disseny de sprites (tots els arxius .bin de IMG).
 * Tasca 4: Implementació de mapes i el seu canvi respectiu (MAP.X68K).
-* Tasca 5: Moviment basic  (esquerra/dreta) i gestió de periferics (DINS PLAYER.X68K PLAYERPLOT Y PLAYERUPDATE).
-* Tasca 6: Barra de son  (SLEEPBAR.X68K).
-* Tasca 7: Visualització de Fotogrames per segon (INIT.X68K).
+* Tasca 5: Moviment bàsic  (esquerra/dreta) i gestió de periferics (DINS PLAYER.X68K PLAYERPLOT Y PLAYERUPDATE).
+* Tasca 6: Barra de són  (SLEEPBAR.X68K).
+* Tasca 7: Visualització de fotogrames per segon (INIT.X68K).
 
 
 ## Característiques addicionals implementades
