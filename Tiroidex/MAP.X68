@@ -151,7 +151,7 @@ MAPPLOT
 	
 	MOVEM.L	D6/D7,-(A7)
 	MOVE.L	#47,D6			
-	MOVE.L	#150,D7
+	MOVE.L	#160,D7
 	JSR	DRAW_SPRITE_2
 	MOVEM.L	(A7)+,D6/D7
 
@@ -196,12 +196,65 @@ MAPPLOT
 	RTS
 	
 	
+; ---------------------------------------------------------
+MAPCELLS
+; REDRAW SOME CELLS OF A ROW
+; INPUT    - D5.W - X, D6.W - Y, D4.W - NUM OF CELLS
+; OUTPUT   - NONE
+; MODIFIES - NONE
+; ---------------------------------------------------------	
 	
+	MOVEM.L D0/D4-D7/A0/A2,-(A7)
 	
+	CMP.B #1,(CUMAP)
+	BNE   .MAP2
+	LEA   MAP1DATA,A0
+	BRA   .DRAW
+.MAP2
+	CMP.B #2,(CUMAP)
+	BNE   .MAP3
+	LEA   MAP2DATA,A0
+	BRA   .DRAW
+.MAP3
+	CMP.B #3,(CUMAP)
+	BNE   .MAP4
+	LEA   MAP3DATA,A0
+	BRA   .DRAW
+.MAP4
+	LEA   MAP4DATA,A0
+	
+.DRAW
+	MOVE.W D6,D0
+	DIVU.W #32,D0
+	MULU.W #40,D0
+	ADDA.L D0,A0
+	CLR.W  D0
+	MOVE.W D5,D0
+	DIVU.W #32,D0
+	ADD.W  D0,D0
+	ADDA.W D0,A0
+	SUBQ.W #1,D4
+	
+.LOOP
+	LEA CLEAR,A2
+	JSR DRAWSR
+	MOVE.W (A0)+,D7
+	BEQ .NEXT
+	JSR DRAWFIRST
+.NEXT
+	ADD.W #GRDCWIDTH,D5
+	DBRA D4,.LOOP
+	
+	MOVEM.L (A7)+,D0/D4-D7/A0/A2
+	
+	RTS
+	
+		
 
 		
 		
 	
+
 
 
 

@@ -1,7 +1,7 @@
 ; ===========================================================
 ; TITLE    : TIROIDEX
 ; AUTHOR 1 : FRANCESC BRUQUETAS VERA
-; AUTHOR 2 : ALEJANDRO CASTILLA CU�LLAR
+; AUTHOR 2 : ALEJANDRO CASTILLA CUELLAR
 ; ===========================================================
 
     ORG    $1000
@@ -28,7 +28,7 @@
     INCLUDE "MAP.X68"					; MAP MANAGEMENT
     INCLUDE "PLAYER.X68"                ; PLAYER MANAGEME
     INCLUDE "SLEEPBAR.X68"				; SLEEPBAR MANAGEMENT
-    INCLUDE "FINAL.X68"				; FINAL MANAGEMENT
+    INCLUDE "FINAL.X68"					; FINAL MANAGEMENT
     
 START
 
@@ -75,15 +75,16 @@ START
 	
 .UPDT_GAME
 ;	GAME RELATED SUBROUTINES (WITHOUT PLOT)
-	JSR PLAYERUPDT
-	JSR MAPUPDT
+	JSR 	PLAYERUPDT
+	JSR 	MAPUPDT
+	JSR 	SLPBARUPDT
     
 ; - SYNC ---------------------------------------------------
 
 .SYNC
-	TST.B (SCRINTCT)
-	BEQ	.SYNC
-	CLR.B (SCRINTCT)
+	TST.B 	(SCRINTCT)
+	BEQ		.SYNC
+	CLR.B 	(SCRINTCT)
     
 ; - PLOT ---------------------------------------------------
  
@@ -101,6 +102,7 @@ START
 	JSR 	MAPPLOT
 .PLOT_DFLT
 	JSR		PLAYERPLOT
+	JSR 	SLPBARPLOT
 	JSR 	SCRUPDT
 	BRA 	.LOOP						; RUN GAME PLOT (G)
 	
@@ -112,6 +114,9 @@ START
     INCLUDE "SYSVARS.X68"                ; SYSTEM VARIABLES
     
     END    START       
+
+
+
 
 
 

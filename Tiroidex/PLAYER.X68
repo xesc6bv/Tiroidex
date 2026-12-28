@@ -94,6 +94,7 @@ PLAYERPILL MACRO
 	MOVE.L	#\2,D5			
 	MOVE.L	#\3,D6
 	JSR	DRAWSR
+	MOVE.B #1,SLPBOOST
 END\@	MOVEM.L	(A7)+,D0-D2/D5-D6/A2
 	ENDM
 
@@ -428,6 +429,7 @@ PLAYERPLOT
 ; ---------------------------------------------------------	
 	MOVEM.L	D0-D7/A0,-(A7)	
 
+;	DELETE LAST PLAYER
 	MOVE.L #$00000000,D1
 	MOVE.B #80,D0
 	TRAP #15
@@ -593,6 +595,7 @@ CORNERS
 	DC.W	31,31	; BOTTOM RIGHT
 ; ---------------------------------------------------------	
 	
+
 
 
 
