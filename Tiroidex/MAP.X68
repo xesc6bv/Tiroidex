@@ -93,8 +93,10 @@ MAPPLOT
 ; OUTPUT   - NONE
 ; MODIFIES - NONE
 ; ---------------------------------------------------------	
- 	MOVEM.L	  D0-D7/A0/A2,-(A7)          ; STORE REGISTERS
+ 	MOVEM.L	  D0-D7/A0/A2,-(A7)       ; STORE REGISTERS
+ 	
  	MOVE.B	  #0,(CHMAP)
+ 	MOVE.B	  #1,(FPSREDRAW)
 	MOVE.W	  #GRDWIDTH*GRDHEIGH-1,D0 ; GRID ITERATOR
 	MOVE.W	  #GRDWIDTH,D1	    ; MAX WIDTH
 	MOVE.W	  #GRDHEIGH,D2	    ; MAX HEIGHT
@@ -191,8 +193,8 @@ MAPPLOT
 	MOVE.L	#96,D6
 	JSR	DRAWSR
 
-
-.END	MOVEM.L (A7)+,D0-D7/A0/A2
+.END	
+	MOVEM.L (A7)+,D0-D7/A0/A2
 	RTS
 	
 	
@@ -224,11 +226,12 @@ MAPCELLS
 	LEA   MAP4DATA,A0
 	
 .DRAW
+	CLR.L D0
 	MOVE.W D6,D0
 	DIVU.W #32,D0
 	MULU.W #40,D0
 	ADDA.L D0,A0
-	CLR.W  D0
+	CLR.L  D0
 	MOVE.W D5,D0
 	DIVU.W #32,D0
 	ADD.W  D0,D0
@@ -254,6 +257,11 @@ MAPCELLS
 		
 		
 	
+
+
+
+
+
 
 
 

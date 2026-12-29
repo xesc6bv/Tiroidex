@@ -11,13 +11,14 @@ TITLESCRINIT
 ; ---------------------------------------------------------	
 ;	PLOT OF THE TITLE (NO REDRAWING)	
 	MOVEM.L D0/D1/D5/D6/A0/A2,-(A7)
-
+	
+	MOVE.B	#1,(FPSREDRAW)
 	MOVE.L #$00000000,D1
 	MOVE.B #81,D0
 	TRAP #15
 
 	MOVE.B #11,D0           ; SET FIRST SUBHEADING POS
-	MOVE.W #S1COORD, D1
+	MOVE.W #S1COORD,D1
 	TRAP   #15
 
 	LEA	S1STR,A1         ; PRINT FIRST SUBHEADING
@@ -80,6 +81,7 @@ TITLESCRPLOT
 	
 		
 	
+
 
 
 
