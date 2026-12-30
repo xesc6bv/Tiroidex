@@ -40,6 +40,10 @@ PILL1EATEN		DS.W 1					 ; PILL FROM LEVEL 1
 PILL2EATEN		DS.W 1					 ; PILL FROM LEVEL 2
 PILL3EATEN		DS.W 1					 ; PILL FROM LEVEL 3
 
+FIRSTTIME		DS.B 1					 ; 0 = NO | 1 = YES
+
+COLORFADE		DS.L 1					 ; FADE COLOR (LOSE)
+
 GAMELOST		DS.B 1					 ; 0 -> NOT YET | 1 -> GAME LOST
 				DS.W 0
 
@@ -57,6 +61,8 @@ SLPBPOS			DS.B 1					   ;  0 -> UR | 1 -> UL | 2 -> LR | 3 -> LL
 SLPPPOS			DS.B 1					   ; PREVIOUS BAR POSITION
 SLPBCH			DS.B 1					   ; 1 -> BARPOS CHANGED | 0 -> NO
 				DS.W 0
+
+
 
 
 
